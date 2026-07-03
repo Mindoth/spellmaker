@@ -1,9 +1,7 @@
-package net.mindoth.spellmaker.consumable;
+package net.mindoth.spellmaker.registries;
 
 import net.mindoth.spellmaker.SpellMaker;
 import net.mindoth.spellmaker.capability.ModCapabilities;
-import net.mindoth.spellmaker.registries.ModAttributes;
-import net.mindoth.spellmaker.registries.ModItems;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.food.FoodProperties;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -12,6 +10,7 @@ import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
 
 @EventBusSubscriber(modid = SpellMaker.MOD_ID)
 public class ModFood {
+
     public static final FoodProperties GOLDEN_BREAD = new FoodProperties.Builder().nutrition(5).saturationModifier(1.2F).alwaysEdible().build();
 
     @SubscribeEvent

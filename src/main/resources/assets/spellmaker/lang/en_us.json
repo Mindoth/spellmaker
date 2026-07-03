@@ -14,12 +14,14 @@
   "container.spellmaker.alembic": "Alembic",
   "container.spellmaker.spell_making": "Spell Making Table",
 
+  "tooltip.recipebook.toggleRecipes.calcinatable": "Showing Calcinatable",
+  "tooltip.recipebook.toggleRecipes.distillable": "Showing Distillable",
+
 
   "block.spellmaker.calcinator": "Calcinator",
   "block.spellmaker.alembic": "Alembic",
   "block.spellmaker.spell_making_table": "Spell Making Table",
-  "tooltip.recipebook.toggleRecipes.calcinatable": "Showing Calcinatable",
-  "tooltip.recipebook.toggleRecipes.distillable": "Showing Distillable",
+  "block.spellmaker.arcane_glass": "Arcane Glass",
 
 
   "item.spellmaker.plant_fiber": "Plant Fiber",
@@ -40,6 +42,7 @@
   "item.spellmaker.arcane_gem": "Arcane Gem",
   "item.spellmaker.arcanum_ingot": "Arcanum Ingot",
   "item.spellmaker.mana_essence": "Mana Essence",
+  "item.spellmaker.soul_of_the_forest": "Soul of the Forest",
   "item.spellmaker.living_essence": "Living Essence",
 
   "item.spellmaker.parchment": "Parchment",
@@ -48,6 +51,36 @@
   "item.spellmaker.arcane_cloth": "Arcane Cloth",
   "item.spellmaker.forest_cloth": "Forest Cloth",
 
+
+  "item.spellmaker.arcane_flask": "Arcane Flask",
+  "item.spellmaker.arcane_potion": "Arcane Potion",
+  
+  "item.spellmaker.arcane_potion.effect.awkward": "Awkward Arcane Potion",
+  "item.spellmaker.arcane_potion.effect.empty": "Arcane Uncraftable Potion",
+  "item.spellmaker.arcane_potion.effect.fire_resistance": "Arcane Potion of Fire Resistance",
+  "item.spellmaker.arcane_potion.effect.harming": "Arcane Potion of Harming",
+  "item.spellmaker.arcane_potion.effect.healing": "Arcane Potion of Healing",
+  "item.spellmaker.arcane_potion.effect.infested": "Arcane Potion of Infestation",
+  "item.spellmaker.arcane_potion.effect.invisibility": "Arcane Potion of Invisibility",
+  "item.spellmaker.arcane_potion.effect.leaping": "Arcane Potion of Leaping",
+  "item.spellmaker.arcane_potion.effect.levitation": "Arcane Potion of Levitation",
+  "item.spellmaker.arcane_potion.effect.luck": "Arcane Potion of Luck",
+  "item.spellmaker.arcane_potion.effect.mundane": "Mundane Arcane Potion",
+  "item.spellmaker.arcane_potion.effect.night_vision": "Arcane Potion of Night Vision",
+  "item.spellmaker.arcane_potion.effect.oozing": "Arcane Potion of Oozing",
+  "item.spellmaker.arcane_potion.effect.poison": "Arcane Potion of Poison",
+  "item.spellmaker.arcane_potion.effect.regeneration": "Arcane Potion of Regeneration",
+  "item.spellmaker.arcane_potion.effect.slow_falling": "Arcane Potion of Slow Falling",
+  "item.spellmaker.arcane_potion.effect.slowness": "Arcane Potion of Slowness",
+  "item.spellmaker.arcane_potion.effect.strength": "Arcane Potion of Strength",
+  "item.spellmaker.arcane_potion.effect.swiftness": "Arcane Potion of Swiftness",
+  "item.spellmaker.arcane_potion.effect.thick": "Thick Arcane Potion",
+  "item.spellmaker.arcane_potion.effect.turtle_master": "Arcane Potion of the Turtle Master",
+  "item.spellmaker.arcane_potion.effect.water": "Water Flask",
+  "item.spellmaker.arcane_potion.effect.water_breathing": "Arcane Potion of Water Breathing",
+  "item.spellmaker.arcane_potion.effect.weakness": "Arcane Potion of Weakness",
+  "item.spellmaker.arcane_potion.effect.weaving": "Arcane Potion of Weaving",
+  "item.spellmaker.arcane_potion.effect.wind_charged": "Arcane Potion of Wind Charging",
 
   "item.spellmaker.golden_bread": "Golden Bread",
 

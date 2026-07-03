@@ -2,10 +2,6 @@ package net.mindoth.spellmaker;
 
 import net.mindoth.spellmaker.capability.ModCapabilities;
 import net.mindoth.spellmaker.item.ModCreativeTab;
-import net.mindoth.spellmaker.recipe.CalcinatingRecipe;
-import net.mindoth.spellmaker.recipe.DistillingRecipe;
-import net.mindoth.spellmaker.registries.ModLootModifiers;
-import net.mindoth.spellmaker.registries.ModRecipes;
 import net.mindoth.spellmaker.registries.*;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
@@ -41,6 +37,7 @@ public class SpellMaker {
         ModCapabilities.ATTACHMENT_TYPES.register(modBus);
         ModSpellForms.SPELL_FORMS.register(modBus);
         ModLootModifiers.LOOT_MODIFIER_SERIALIZERS.register(modBus);
+        //ModPotions.POTIONS.register(modBus);
     }
 
     private void addListeners(IEventBus modBus) {

@@ -1,0 +1,22 @@
+{
+  "type": "spellmaker:distilling",
+  "ingredients": {
+    "ingredient0": "minecraft:emerald",
+    "ingredient0Amount": 1,
+    "ingredient1": "spellmaker:restoration_dust",
+    "ingredient1Amount": 4
+  },
+  "results": {
+    "result0": {
+      "id": "spellmaker:soul_of_the_forest"
+    },
+    "result1": {
+      "count": 2,
+      "id": "spellmaker:living_essence"
+    },
+    "result2": {
+      "count": 2,
+      "id": "spellmaker:alchemical_ash"
+    }
+  }
+}

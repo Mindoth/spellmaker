@@ -4,7 +4,7 @@
   "key": {
     "#": "minecraft:gold_ingot",
     "W": "spellmaker:wool_cloth",
-    "G": "minecraft:glass"
+    "G": "spellmaker:arcane_glass"
   },
   "pattern": [
     " G ",

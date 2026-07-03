@@ -22,7 +22,7 @@ public class ModNetwork {
     public static void register(final RegisterPayloadHandlersEvent event) {
         final PayloadRegistrar payloadRegistrar = event.registrar(SpellMaker.MOD_ID).versioned("1.0.0").optional();
 
-        //Removed sided sound packet
+        //Sided sound packet
         payloadRegistrar.playToClient(PlayClientNotifySoundPacket.TYPE, PlayClientNotifySoundPacket.STREAM_CODEC, PlayClientNotifySoundPacket::handle);
 
         //Mana system

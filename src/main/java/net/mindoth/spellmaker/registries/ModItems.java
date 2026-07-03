@@ -1,7 +1,8 @@
 package net.mindoth.spellmaker.registries;
 
 import net.mindoth.spellmaker.SpellMaker;
-import net.mindoth.spellmaker.consumable.ModFood;
+import net.mindoth.spellmaker.item.ArcanePotionItem;
+import net.mindoth.spellmaker.item.FlaskItem;
 import net.mindoth.spellmaker.item.ParchmentItem;
 import net.mindoth.spellmaker.item.armor.*;
 import net.mindoth.spellmaker.item.sigil.*;
@@ -10,12 +11,15 @@ import net.mindoth.spellmaker.item.weapon.ModToolTiers;
 import net.mindoth.spellmaker.item.weapon.SpellBookItem;
 import net.mindoth.spellmaker.item.weapon.StaffItem;
 import net.mindoth.spellmaker.util.SpellColor;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.item.HoeItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ShovelItem;
+import net.minecraft.world.item.alchemy.PotionContents;
+import net.minecraft.world.item.component.Consumables;
 import net.minecraft.world.item.equipment.ArmorType;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -44,6 +48,7 @@ public class ModItems {
     public static final DeferredItem<Item> ARCANE_GEM = ITEMS.registerItem("arcane_gem", (properties) -> new Item(properties));
     public static final DeferredItem<Item> ARCANUM_INGOT = ITEMS.registerItem("arcanum_ingot", (properties) -> new Item(properties));
     public static final DeferredItem<Item> MANA_ESSENCE = ITEMS.registerItem("mana_essence", (properties) -> new Item(properties));
+    public static final DeferredItem<Item> SOUL_OF_THE_FOREST = ITEMS.registerItem("soul_of_the_forest", (properties) -> new Item(properties));
     public static final DeferredItem<Item> LIVING_ESSENCE = ITEMS.registerItem("living_essence", (properties) -> new Item(properties));
 
     public static final DeferredItem<Item> PARCHMENT = ITEMS.registerItem("parchment", (properties) -> new ParchmentItem(properties, 3));
@@ -51,6 +56,11 @@ public class ModItems {
     public static final DeferredItem<Item> WOOL_CLOTH = ITEMS.registerItem("wool_cloth", (properties) -> new Item(properties));
     public static final DeferredItem<Item> ARCANE_CLOTH = ITEMS.registerItem("arcane_cloth", (properties) -> new Item(properties));
     public static final DeferredItem<Item> FOREST_CLOTH = ITEMS.registerItem("forest_cloth", (properties) -> new Item(properties));
+
+    public static final DeferredItem<Item> ARCANE_FLASK = ITEMS.registerItem("arcane_flask", (properties) -> new FlaskItem(properties));
+    public static final DeferredItem<Item> ARCANE_POTION = ITEMS.registerItem("arcane_potion",
+            (properties) -> new ArcanePotionItem(properties.stacksTo(1).component(DataComponents.POTION_CONTENTS, PotionContents.EMPTY)
+                    .component(DataComponents.CONSUMABLE, Consumables.DEFAULT_DRINK).usingConvertsTo(ARCANE_FLASK.get())));
 
     //Consumables
     public static final DeferredItem<Item> GOLDEN_BREAD = ITEMS.registerItem("golden_bread",

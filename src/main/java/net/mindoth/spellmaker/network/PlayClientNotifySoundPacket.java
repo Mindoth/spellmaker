@@ -12,6 +12,11 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 public class PlayClientNotifySoundPacket implements CustomPacketPayload {
@@ -51,14 +56,20 @@ public class PlayClientNotifySoundPacket implements CustomPacketPayload {
 
     public static void handle(PlayClientNotifySoundPacket packet, IPayloadContext context) {
         context.enqueueWork(() -> {
-            Minecraft instance = Minecraft.getInstance();
-            playClientNotifySound(packet.type, packet.volume, packet.pitch, instance.player, instance.level);
+            LocalSoundEvents.playClientNotifySound(packet.type, packet.volume, packet.pitch);
         });
     }
 
-    public static void playClientNotifySound(byte type, float volume, float pitch, LocalPlayer player, ClientLevel level) {
-        SoundEvent sound = StaffItem.getSoundByByte(type);
-        if ( sound == null ) return;
-        level.playLocalSound(player, sound, SoundSource.PLAYERS, volume, pitch);
+    @Mod(value = SpellMaker.MOD_ID, dist = Dist.CLIENT)
+    public static class LocalSoundEvents {
+
+        public static void playClientNotifySound(byte type, float volume, float pitch) {
+            Minecraft instance = Minecraft.getInstance();
+            Player player = instance.player;
+            Level level = instance.level;
+            SoundEvent sound = StaffItem.getSoundByByte(type);
+            if ( sound == null ) return;
+            level.playLocalSound(player, sound, SoundSource.PLAYERS, volume, pitch);
+        }
     }
 }

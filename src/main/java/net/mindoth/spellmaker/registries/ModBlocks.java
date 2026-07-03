@@ -6,10 +6,15 @@ import net.mindoth.spellmaker.block.CalcinatorBlock;
 import net.mindoth.spellmaker.block.SpellMakingTableBlock;
 import net.mindoth.spellmaker.block.entity.AlembicBlockEntity;
 import net.mindoth.spellmaker.block.entity.CalcinatorBlockEntity;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.TransparentBlock;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
@@ -43,9 +48,18 @@ public class ModBlocks {
                     .requiresCorrectToolForDrops().strength(3.5F).lightLevel(litBlockEmission(13))
             ));
 
+    public static final DeferredBlock<Block> ARCANE_GLASS = registerBlock("arcane_glass",
+            (properties) -> new TransparentBlock(properties.instrument(NoteBlockInstrument.HAT).strength(0.3F).sound(SoundType.GLASS)
+                    .noOcclusion().isValidSpawn(Blocks::never).isRedstoneConductor(ModBlocks::never).isSuffocating(ModBlocks::never).isViewBlocking(ModBlocks::never)
+            ));
+
 
     private static ToIntFunction<BlockState> litBlockEmission(int pLightValue) {
         return p_50763_ -> p_50763_.getValue(BlockStateProperties.LIT) ? pLightValue : 0;
+    }
+
+    public static boolean never(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos) {
+        return false;
     }
 
 
