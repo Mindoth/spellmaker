@@ -2,19 +2,18 @@
   "type": "minecraft:crafting_shaped",
   "pattern": [
     " # ",
-    " S ",
+    " W ",
     " # "
   ],
   "key": {
     "#": {
-      "item": "minecraft:stick"
+      "tag": "c:rods/wooden"
     },
-    "S": {
-      "item": "minecraft:string"
+    "W": {
+      "item": "spellmaker:wool_cloth"
     }
   },
   "result": {
-    "id": "spellmaker:wooden_staff",
-    "count": 1
+    "id": "spellmaker:wooden_staff"
   }
 }

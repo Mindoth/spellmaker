@@ -4,7 +4,7 @@ import net.mindoth.spellmaker.item.ModDyeableItem;
 import net.minecraft.core.Holder;
 import net.minecraft.world.item.ArmorMaterial;
 
-public class ColorableArmorItem extends ModArmorItem implements ModDyeableItem {
+public class ColorableArmorItem extends MagickArmorItem implements ModDyeableItem {
 
     private final int defaultColor;
 

@@ -1,0 +1,29 @@
+{
+  "type": "spellmaker:distilling",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 0.0,
+  "ingredients": {
+    "ingredient0": {
+      "item": "minecraft:glass"
+    },
+    "ingredient0Amount": 1,
+    "ingredient1": {
+      "item": "spellmaker:arcane_dust"
+    },
+    "ingredient1Amount": 2
+  },
+  "results": {
+    "result0": {
+      "id": "spellmaker:arcane_glass"
+    },
+    "result1": {
+      "id": "spellmaker:mana_essence",
+      "count": 1
+    },
+    "result2": {
+      "id": "spellmaker:alchemical_ash",
+      "count": 1
+    }
+  }
+}

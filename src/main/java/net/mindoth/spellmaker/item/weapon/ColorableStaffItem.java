@@ -1,6 +1,7 @@
 package net.mindoth.spellmaker.item.weapon;
 
 import net.mindoth.spellmaker.item.ModDyeableItem;
+import net.mindoth.spellmaker.item.armor.AttributeContainer;
 
 public class ColorableStaffItem extends StaffItem implements ModDyeableItem {
 
@@ -11,8 +12,8 @@ public class ColorableStaffItem extends StaffItem implements ModDyeableItem {
         return this.defaultColor;
     }
 
-    public ColorableStaffItem(Properties pProperties, int defaultColor) {
-        super(pProperties);
+    public ColorableStaffItem(Properties pProperties, float damage, float speed, int defaultColor, AttributeContainer... extraAttributes) {
+        super(pProperties, damage, speed, extraAttributes);
         this.defaultColor = defaultColor;
     }
 }

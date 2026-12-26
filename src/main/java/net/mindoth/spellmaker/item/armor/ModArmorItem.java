@@ -3,8 +3,6 @@ package net.mindoth.spellmaker.item.armor;
 import com.google.common.base.Suppliers;
 import net.mindoth.spellmaker.SpellMakerClient;
 import net.mindoth.spellmaker.client.model.WoolRobeModel;
-import net.mindoth.spellmaker.registries.ModAttributes;
-import net.mindoth.spellmaker.registries.ModItems;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.core.Holder;
@@ -37,11 +35,6 @@ public class ModArmorItem extends ArmorItem {
         return this.defaultModifiers.get();
     }
 
-    public static AttributeContainer[] withMagickAttributes(int mana, double discount) {
-        return new AttributeContainer[] { new AttributeContainer(ModAttributes.MANA_MAX, mana, AttributeModifier.Operation.ADD_VALUE),
-                new AttributeContainer(ModAttributes.MANA_COST_MULTIPLIER, discount, AttributeModifier.Operation.ADD_MULTIPLIED_BASE) };
-    }
-
     public ModArmorItem(Holder<ArmorMaterial> pMaterial, Type pType, Properties pProperties, AttributeContainer... attributes) {
         super(pMaterial, pType, pProperties);
         this.defaultModifiers = Suppliers.memoize(
@@ -70,6 +63,7 @@ public class ModArmorItem extends ArmorItem {
 
     private final LazyLoadedValue<HumanoidModel<?>> model;
 
+    //This is only set, so it doesn't return null. Armor models should be overridden in their respective classes
     @OnlyIn(Dist.CLIENT)
     public HumanoidModel<?> provideArmorModelForSlot() {
         return new WoolRobeModel(Minecraft.getInstance().getEntityModels().bakeLayer(SpellMakerClient.WOOL_ROBE));

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "spellmaker:item/arcane_flask_0",
+    "layer1": "spellmaker:item/arcane_flask"
+  }
+}

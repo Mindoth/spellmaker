@@ -12,6 +12,7 @@ import net.minecraft.world.phys.Vec3;
 import java.util.List;
 
 public class ForceSigilItem extends AbstractSigilItem {
+
     public ForceSigilItem(Properties pProperties, SpellColor color, int cost, int minMagnitude, int maxMagnitude, int magnitudeMultiplier, int minDuration, int maxDuration, int durationMultiplier) {
         super(pProperties, color, cost, minMagnitude, maxMagnitude, magnitudeMultiplier, minDuration, maxDuration, durationMultiplier);
     }
@@ -26,8 +27,8 @@ public class ForceSigilItem extends AbstractSigilItem {
         if ( !target.isAttackable() || !target.isAlive() ) return;
         int magnitude = stats.get(0);
         Vec3 direction = ShadowEvents.getEntityCenter(directSource).vectorTo(ShadowEvents.getEntityCenter(target)).normalize();
-        if ( directSource instanceof LivingEntity ) direction = directSource.getLookAngle();
-        else if ( directSource instanceof AbstractSpellEntity ) direction = directSource.getDeltaMovement().normalize();
+        if ( target == directSource ) direction = directSource.getLookAngle();
+        else if ( directSource instanceof AbstractSpellEntity spell && !spell.isMultiTarget() ) direction = directSource.getDeltaMovement().normalize();
         Vec3 towards = target.position().add(direction);
         target.push((towards.x - target.position().x) * magnitude, (towards.y - target.position().y) * magnitude, (towards.z - target.position().z) * magnitude);
         target.hurtMarked = true;

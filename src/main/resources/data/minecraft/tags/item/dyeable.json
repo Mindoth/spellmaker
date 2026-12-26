@@ -13,6 +13,10 @@
     "spellmaker:arcane_robe_hat",
     "spellmaker:arcane_robe_top",
     "spellmaker:arcane_robe_bottom",
-    "spellmaker:arcane_robe_boots"
+    "spellmaker:arcane_robe_boots",
+    "spellmaker:forest_robe_hood",
+    "spellmaker:forest_robe_top",
+    "spellmaker:forest_robe_bottom",
+    "spellmaker:forest_robe_boots"
   ]
 }

@@ -4,14 +4,10 @@ import com.google.common.collect.Lists;
 import net.mindoth.spellmaker.item.ParchmentItem;
 import net.mindoth.spellmaker.item.weapon.SpellBookItem;
 import net.mindoth.spellmaker.registries.ModData;
-import net.mindoth.spellmaker.registries.ModRecipes;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.CraftingBookCategory;
-import net.minecraft.world.item.crafting.CraftingInput;
-import net.minecraft.world.item.crafting.CustomRecipe;
-import net.minecraft.world.item.crafting.RecipeSerializer;
+import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.level.Level;
 
 import java.util.List;
@@ -50,7 +46,7 @@ public class SpellBookAddRecipe extends CustomRecipe {
             if ( !stack.isEmpty() ) {
                 CompoundTag tag = ModData.getLegacyTag(stack);
                 boolean paperHasSpell = tag != null && tag.contains(ParchmentItem.NBT_KEY_SPELL_FORM);
-                if ( stack.getItem() instanceof SpellBookItem) bookList.add(stack);
+                if ( stack.getItem() instanceof SpellBookItem ) bookList.add(stack);
                 else if ( stack.getItem() instanceof ParchmentItem && paperHasSpell ) paperList.add(stack);
                 else restList.add(stack);
             }
@@ -73,6 +69,8 @@ public class SpellBookAddRecipe extends CustomRecipe {
 
     @Override
     public RecipeSerializer<?> getSerializer() {
-        return ModRecipes.SPELL_BOOK_ADD_RECIPE.get();
+        return INSTANCE;
     }
+
+    public static final RecipeSerializer<?> INSTANCE = new SimpleCraftingRecipeSerializer<>(SpellBookAddRecipe::new);
 }

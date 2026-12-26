@@ -11,6 +11,7 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 public class ModEntities {
+
     public static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(Registries.ENTITY_TYPE, SpellMaker.MOD_ID);
 
     public static final DeferredHolder<EntityType<?>, EntityType<ProjectileSpellSingleEntity>> SPELL_PROJECTILE_SINGLE

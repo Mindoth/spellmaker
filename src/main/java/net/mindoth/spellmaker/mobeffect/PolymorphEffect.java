@@ -30,6 +30,7 @@ import java.util.Objects;
 
 @EventBusSubscriber(modid = SpellMaker.MOD_ID)
 public class PolymorphEffect extends MobEffect implements SyncedMobEffect {
+
     public PolymorphEffect(MobEffectCategory pCategory, int pColor) {
         super(pCategory, pColor);
     }
@@ -89,7 +90,8 @@ public class PolymorphEffect extends MobEffect implements SyncedMobEffect {
     }
 
     @Override
-    public void onEffectRemoved(LivingEntity living, int pAmplifier) {
+    public void onEffectRemoved(LivingEntity living, int amp, boolean isWasDeath) {
+        if ( isWasDeath ) return;
         if ( living instanceof Mob mob ) {
             if ( !(mob.level() instanceof ServerLevel level) ) return;
             if ( mob.getPersistentData().contains(NBT_KEY_RE_POLYMORPH) ) mob.getPersistentData().remove(NBT_KEY_RE_POLYMORPH);

@@ -3,17 +3,16 @@
   "category": "misc",
   "ingredients": [
     {
-      "item": "spellmaker:sigil_essence"
+      "item": "spellmaker:refined_sigil_essence"
     },
     {
-      "item": "spellmaker:alteration_dust"
+      "item": "spellmaker:arcane_dust"
     },
     {
       "item": "minecraft:wooden_pickaxe"
     }
   ],
   "result": {
-    "id": "spellmaker:excavation_sigil",
-    "count": 1
+    "id": "spellmaker:excavation_sigil"
   }
 }

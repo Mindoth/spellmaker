@@ -357,6 +357,14 @@ public class SpellMakingMenu extends AbstractContainerMenu {
         });
     }
 
+    public int getParchmentSlot() {
+        return 0;
+    }
+
+    public int getParchmentMenuSlot() {
+        return 0;
+    }
+
     @Override
     public ItemStack quickMoveStack(Player player, int index) {
         ItemStack itemStack = ItemStack.EMPTY;

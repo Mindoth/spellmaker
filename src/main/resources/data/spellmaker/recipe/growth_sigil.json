@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "spellmaker:refined_sigil_essence"
+    },
+    {
+      "item": "spellmaker:restoration_dust"
+    },
+    {
+      "item": "minecraft:bone_meal"
+    }
+  ],
+  "result": {
+    "id": "spellmaker:growth_sigil"
+  }
+}

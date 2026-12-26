@@ -31,11 +31,17 @@ public abstract class AbstractSpellEntity extends Projectile {
         super(entityType, level);
     }
 
+    public boolean isMultiTarget() {
+        return false;
+    }
+
     @Override
     public void tick() {
         super.tick();
-        if ( level().isClientSide ) doClientTickEffects();
-        if ( !level().isClientSide ) {
+        if ( level().isClientSide() ) {
+            doClientTickEffects();
+        }
+        if ( !level().isClientSide() ) {
             doTickEffects();
             if ( this.tickCount > getLife() ) doExpirationEffects();
         }
@@ -97,7 +103,7 @@ public abstract class AbstractSpellEntity extends Projectile {
     @Override
     protected void onHitEntity(EntityHitResult result) {
         super.onHitEntity(result);
-        if ( level().isClientSide ) doClientHitEffects();
+        if ( level().isClientSide() ) doClientHitEffects();
         else {
             if ( result.getEntity() instanceof LivingEntity ) {
                 doMobEffects(result);
@@ -110,7 +116,7 @@ public abstract class AbstractSpellEntity extends Projectile {
     @Override
     protected void onHitBlock(BlockHitResult result) {
         super.onHitBlock(result);
-        if ( level().isClientSide ) doClientHitEffects();
+        if ( level().isClientSide() ) doClientHitEffects();
         else {
             BlockState blockState = level().getBlockState(result.getBlockPos());
             doBlockEffects(result);

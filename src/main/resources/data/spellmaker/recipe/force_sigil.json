@@ -3,7 +3,7 @@
   "category": "misc",
   "ingredients": [
     {
-      "item": "spellmaker:sigil_essence"
+      "item": "spellmaker:refined_sigil_essence"
     },
     {
       "item": "spellmaker:arcane_dust"
@@ -13,7 +13,6 @@
     }
   ],
   "result": {
-    "id": "spellmaker:force_sigil",
-    "count": 1
+    "id": "spellmaker:force_sigil"
   }
 }

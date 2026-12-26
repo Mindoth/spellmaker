@@ -1,0 +1,29 @@
+{
+  "type": "spellmaker:distilling",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 0.0,
+  "ingredients": {
+    "ingredient0": {
+      "item": "minecraft:emerald"
+    },
+    "ingredient0Amount": 1,
+    "ingredient1": {
+      "item": "spellmaker:restoration_dust"
+    },
+    "ingredient1Amount": 4
+  },
+  "results": {
+    "result0": {
+      "id": "spellmaker:soul_of_the_forest"
+    },
+    "result1": {
+      "id": "spellmaker:living_essence",
+      "count": 2
+    },
+    "result2": {
+      "id": "spellmaker:alchemical_ash",
+      "count": 2
+    }
+  }
+}

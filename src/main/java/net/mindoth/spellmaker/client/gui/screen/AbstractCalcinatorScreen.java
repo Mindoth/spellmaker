@@ -19,6 +19,7 @@ import net.neoforged.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
 public abstract class AbstractCalcinatorScreen<T extends AbstractFurnaceMenu> extends AbstractContainerScreen<T> implements RecipeUpdateListener {
+
     public final AbstractFurnaceRecipeBookComponent recipeBookComponent;
     private boolean widthTooNarrow;
     private final ResourceLocation texture;
@@ -87,9 +88,10 @@ public abstract class AbstractCalcinatorScreen<T extends AbstractFurnaceMenu> ex
 
     @Override
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
-        if (this.recipeBookComponent.mouseClicked(mouseX, mouseY, button)) {
+        if ( this.recipeBookComponent.mouseClicked(mouseX, mouseY, button) ) {
             return true;
-        } else {
+        }
+        else {
             return this.widthTooNarrow && this.recipeBookComponent.isVisible() ? true : super.mouseClicked(mouseX, mouseY, button);
         }
     }

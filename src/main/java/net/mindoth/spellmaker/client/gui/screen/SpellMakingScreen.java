@@ -133,7 +133,7 @@ public class SpellMakingScreen extends AbstractContainerScreen<SpellMakingMenu> 
     }
 
     private void handleCraftButton(Button button) {
-        Slot slot = this.menu.getSlot(0);
+        Slot slot = this.menu.getSlot(this.menu.getParchmentMenuSlot());
         if ( !slot.hasItem() ) return;
         if ( this.menu.isReadyToMake() ) {
             String string = this.name.getValue();
@@ -218,9 +218,9 @@ public class SpellMakingScreen extends AbstractContainerScreen<SpellMakingMenu> 
     }
 
     @Override
-    public void slotChanged(AbstractContainerMenu pContainerToSend, int pSlotInd, ItemStack pStack) {
-        if ( pSlotInd == 0 ) {
-            boolean isEditable = this.menu.isCleanParchment(pStack);
+    public void slotChanged(AbstractContainerMenu pContainerToSend, int index, ItemStack stack) {
+        if ( index == this.menu.getParchmentMenuSlot() ) {
+            boolean isEditable = this.menu.isCleanParchment(stack);
             this.name.setEditable(isEditable);
             this.setFocused(this.name);
             if ( !isEditable ) this.name.setValue("");
@@ -263,17 +263,6 @@ public class SpellMakingScreen extends AbstractContainerScreen<SpellMakingMenu> 
         int x = (this.width - this.imageWidth) / 2;
         int y = (this.height - this.imageHeight) / 2;
 
-        //Action button
-        if ( this.menu.isReadyToMake() || this.menu.isReadyToDump() ) {
-            int xIcon = x + CRAFT_BUTTON_OFFSET_X;
-            int yIcon = y + CRAFT_BUTTON_OFFSET_Y;
-            AbstractModScreen.renderTexture(this.craftButton, graphics, TEXTURE, xIcon, yIcon,
-                    this.menu.isReadyToMake() ? 176 : 176 + 16, this.craftButton.isMouseOver(mouseX, mouseY) ? 32 : 16,
-                    0, 16, 16, 256, 256);
-            Component name = this.menu.isReadyToMake() ? Component.translatable("tooltip.spellmaker.make") : Component.translatable("tooltip.spellmaker.dump");
-            if ( mouseX >= xIcon && mouseX <= xIcon + 16 && mouseY >= yIcon && mouseY <= yIcon + 16 ) graphics.renderTooltip(this.font, name, mouseX, mouseY);
-        }
-
         //Spell Form buttons
         if ( this.menu.isReadyToMake() ) {
             renderArrowButton(this.leftSpellFormButton, graphics, x + LEFT_SPELL_FORM_BUTTON_OFFSET_X, y + SPELL_FORM_BUTTON_OFFSET_Y, 176,
@@ -281,7 +270,6 @@ public class SpellMakingScreen extends AbstractContainerScreen<SpellMakingMenu> 
             renderArrowButton(this.rightSpellFormButton, graphics, x + RIGHT_SPELL_FORM_BUTTON_OFFSET_X, y + SPELL_FORM_BUTTON_OFFSET_Y, 183,
                     this.rightSpellFormButton.isMouseOver(mouseX, mouseY) ? 59 : 48);
         }
-
         //Stat buttons
         for ( int i = 0; i < this.magnitudeListLeft.size(); i++ ) {
             if ( canEditStat((byte)0, i, false, this.menu.getMagnitude().get(i)) ) {
@@ -307,22 +295,6 @@ public class SpellMakingScreen extends AbstractContainerScreen<SpellMakingMenu> 
                         this.durationListRight.get(i).isMouseOver(mouseX, mouseY) ? 59 : 48);
             }
         }
-
-        //Spell Form icon rendering
-        if ( this.menu.isReadyToMake() ) {
-            ResourceLocation iconBg = ResourceLocation.fromNamespaceAndPath(SpellMaker.MOD_ID, "textures/gui/spellform/icon_background.png");
-            ResourceLocation icon = getSpellIcon();
-            int xIcon = x + LEFT_SPELL_FORM_BUTTON_OFFSET_X + 9;
-            int yIcon = y + SPELL_FORM_BUTTON_OFFSET_Y - 2;
-            graphics.blit(iconBg, xIcon, yIcon, 0, 0, 16, 16, 16, 16);
-            graphics.blit(icon, xIcon, yIcon, 0, 0, 16, 16, 16, 16);
-            Component name = Component.translatable("spellform.spellmaker." + this.menu.getSpellForm().getName());
-            if ( mouseX >= xIcon && mouseX <= xIcon + 16 && mouseY >= yIcon && mouseY <= yIcon + 16 ) {
-                graphics.fill(RenderType.guiOverlay(), xIcon, yIcon, xIcon + 16, yIcon + 16, Integer.MAX_VALUE);
-                graphics.renderTooltip(this.font, name, mouseX, mouseY);
-            }
-        }
-
         //Stat number strings
         boolean showMag = false;
         boolean showDur = false;
@@ -340,6 +312,7 @@ public class SpellMakingScreen extends AbstractContainerScreen<SpellMakingMenu> 
                 graphics.blit(TEXTURE, boxX + 54 * i, boxY, 194, 70, 54, 18, 256, 256);
             }
         }
+        //Stat plates
         for ( int i = 0; i < this.maxSlots; i++ ) {
             //Magnitude plates
             if ( this.menu.isReadyToMake() && this.menu.getCraftSlots().getItem(i + 1).getItem() instanceof AbstractSigilItem sigil && sigil.canModifyMagnitude() ) {
@@ -354,6 +327,7 @@ public class SpellMakingScreen extends AbstractContainerScreen<SpellMakingMenu> 
                 graphics.blit(TEXTURE, durX, durY + 18 * i, 176, 70, 18, 18, 256, 256);
             }
         }
+        //Stat strings
         if ( this.menu.isReadyToMake() ) {
             int stringX = x + LEFT_SPELL_FORM_BUTTON_OFFSET_X + 62;
             int stringY = y + SPELL_FORM_BUTTON_OFFSET_Y;
@@ -397,7 +371,34 @@ public class SpellMakingScreen extends AbstractContainerScreen<SpellMakingMenu> 
             CompoundTag tag = ModData.getLegacyTag(scroll);
             int cost = ParchmentItem.calculateSpellCost(this.menu.getSpellForm(), DataHelper.createMapFromTag(tag));
             Component component = Component.literal(String.valueOf(cost)).setStyle(Style.EMPTY.withBold(true));
+            //7641066
             graphics.drawString(this.font, component, x + 16 - this.font.width(String.valueOf(cost)) / 2, y + 66, 5804213, false);
+        }
+        //Action button
+        if ( this.menu.isReadyToMake() || this.menu.isReadyToDump() ) {
+            int xIcon = x + CRAFT_BUTTON_OFFSET_X;
+            int yIcon = y + CRAFT_BUTTON_OFFSET_Y;
+            AbstractModScreen.renderTexture(this.craftButton, graphics, TEXTURE, xIcon, yIcon,
+                    this.menu.isReadyToMake() ? 176 : 176 + 16, this.craftButton.isMouseOver(mouseX, mouseY) ? 32 : 16,
+                    0, 16, 16, 256, 256);
+            Component name = this.menu.isReadyToMake() ? Component.translatable("tooltip.spellmaker.make") : Component.translatable("tooltip.spellmaker.dump");
+            if ( mouseX >= xIcon && mouseX <= xIcon + 16 && mouseY >= yIcon && mouseY <= yIcon + 16 ) {
+                graphics.renderTooltip(this.font, name, mouseX, mouseY);
+            }
+        }
+        //Spell Form icon rendering
+        if ( this.menu.isReadyToMake() ) {
+            ResourceLocation iconBg = ResourceLocation.fromNamespaceAndPath(SpellMaker.MOD_ID, "textures/gui/spellform/icon_background.png");
+            ResourceLocation icon = getSpellIcon();
+            int xIcon = x + LEFT_SPELL_FORM_BUTTON_OFFSET_X + 9;
+            int yIcon = y + SPELL_FORM_BUTTON_OFFSET_Y - 2;
+            graphics.blit(iconBg, xIcon, yIcon, 0, 0, 16, 16, 16, 16);
+            graphics.blit(icon, xIcon, yIcon, 0, 0, 16, 16, 16, 16);
+            Component name = Component.translatable("spellform.spellmaker." + this.menu.getSpellForm().getName());
+            if ( mouseX >= xIcon && mouseX <= xIcon + 16 && mouseY >= yIcon && mouseY <= yIcon + 16 ) {
+                graphics.fill(RenderType.guiOverlay(), xIcon, yIcon, xIcon + 16, yIcon + 16, Integer.MAX_VALUE);
+                graphics.renderTooltip(this.font, name, mouseX, mouseY);
+            }
         }
     }
 

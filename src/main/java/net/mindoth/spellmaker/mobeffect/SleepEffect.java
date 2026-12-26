@@ -10,6 +10,7 @@ import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 
 @EventBusSubscriber(modid = SpellMaker.MOD_ID)
 public class SleepEffect extends AbstractStunEffect implements SyncedMobEffect {
+
     public SleepEffect(MobEffectCategory pCategory, int pColor) {
         super(pCategory, pColor);
     }
@@ -20,7 +21,7 @@ public class SleepEffect extends AbstractStunEffect implements SyncedMobEffect {
     }
 
     @Override
-    public void onEffectRemoved(LivingEntity living, int amp) {
+    public void onEffectRemoved(LivingEntity living, int amp, boolean isWasDeath) {
         if ( living.isSleeping() ) living.stopSleeping();
     }
 

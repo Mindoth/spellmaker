@@ -3,7 +3,7 @@
   "category": "misc",
   "ingredients": [
     {
-      "item": "spellmaker:sigil_essence"
+      "item": "spellmaker:refined_sigil_essence"
     },
     {
       "item": "spellmaker:alteration_dust"
@@ -13,7 +13,6 @@
     }
   ],
   "result": {
-    "id": "spellmaker:chicken_form_sigil",
-    "count": 1
+    "id": "spellmaker:chicken_form_sigil"
   }
 }

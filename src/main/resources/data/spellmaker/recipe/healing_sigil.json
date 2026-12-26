@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "spellmaker:refined_sigil_essence"
+    },
+    {
+      "item": "spellmaker:restoration_dust"
+    },
+    {
+      "item": "minecraft:glistering_melon_slice"
+    }
+  ],
+  "result": {
+    "id": "spellmaker:healing_sigil"
+  }
+}

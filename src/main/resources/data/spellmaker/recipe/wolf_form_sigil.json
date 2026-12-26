@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "spellmaker:refined_sigil_essence"
+    },
+    {
+      "item": "spellmaker:alteration_dust"
+    },
+    {
+      "item": "minecraft:bone"
+    }
+  ],
+  "result": {
+    "id": "spellmaker:wolf_form_sigil"
+  }
+}

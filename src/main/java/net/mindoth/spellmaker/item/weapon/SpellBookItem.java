@@ -30,7 +30,7 @@ import java.util.Objects;
 public class SpellBookItem extends Item implements ModDyeableItem {
 
     public SpellBookItem(Properties pProperties) {
-        super(pProperties.stacksTo(1));
+        super(pProperties.stacksTo(1).fireResistant());
     }
 
     public static final int maxRows = 4;
@@ -96,7 +96,7 @@ public class SpellBookItem extends Item implements ModDyeableItem {
             tag.putString(NBT_KEY_OWNER_NAME, player.getDisplayName().getString());
         }
         if ( tag.contains(NBT_KEY_OWNER_UUID) && tag.contains(NBT_KEY_OWNER_NAME) ) {
-            if ( tag.getUUID(NBT_KEY_OWNER_UUID) == player.getUUID() && !tag.getString(NBT_KEY_OWNER_NAME).equals(player.getDisplayName().getString())) {
+            if ( tag.getUUID(NBT_KEY_OWNER_UUID).equals(player.getUUID()) && !tag.getString(NBT_KEY_OWNER_NAME).equals(player.getDisplayName().getString())) {
                 tag.putString(NBT_KEY_OWNER_NAME, player.getDisplayName().getString());
             }
         }
@@ -220,13 +220,11 @@ public class SpellBookItem extends Item implements ModDyeableItem {
     public static ItemStack getTaggedSpellBookSlot(Player player) {
         ItemStack offHand = player.getOffhandItem();
         CompoundTag offTag = ModData.getLegacyTag(offHand);
-        if ( offHand.getItem() instanceof SpellBookItem && offTag != null && offTag.contains(NBT_KEY_BOOK_FORMS)
-                && !offTag.getString(NBT_KEY_BOOK_FORMS).isEmpty() ) return offHand;
+        if ( offHand.getItem() instanceof SpellBookItem && offTag != null && offTag.contains(NBT_KEY_BOOK_SLOT) ) return offHand;
         for ( int i = 0; i <= player.getInventory().getContainerSize(); i++ ) {
             ItemStack slot = player.getInventory().getItem(i);
             CompoundTag slotTag = ModData.getLegacyTag(slot);
-            if ( slot.getItem() instanceof SpellBookItem && ModData.getLegacyTag(slot) != null && slotTag.contains(NBT_KEY_BOOK_FORMS)
-                    && !slotTag.getString(NBT_KEY_BOOK_FORMS).isEmpty() ) return slot;
+            if ( slot.getItem() instanceof SpellBookItem && ModData.getLegacyTag(slot) != null && slotTag.contains(NBT_KEY_BOOK_SLOT) ) return slot;
         }
         return ItemStack.EMPTY;
     }

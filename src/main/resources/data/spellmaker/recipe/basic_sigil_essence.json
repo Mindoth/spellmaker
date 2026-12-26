@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "AC ",
+    "CA ",
+    "   "
+  ],
+  "key": {
+    "A": {
+      "item": "spellmaker:wood_ash"
+    },
+    "C": {
+      "item": "minecraft:clay_ball"
+    }
+  },
+  "result": {
+    "id": "spellmaker:basic_sigil_essence"
+  }
+}
