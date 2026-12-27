@@ -26,6 +26,7 @@ import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 
+@SuppressWarnings({"deprecation", "removal"})
 public class ModArmorItem extends ArmorItem {
 
     private final Supplier<ItemAttributeModifiers> defaultModifiers;
@@ -69,7 +70,6 @@ public class ModArmorItem extends ArmorItem {
         return new WoolRobeModel(Minecraft.getInstance().getEntityModels().bakeLayer(SpellMakerClient.WOOL_ROBE));
     }
 
-    @SuppressWarnings("removal")
     @OnlyIn(Dist.CLIENT)
     @Override
     public void initializeClient(Consumer<IClientItemExtensions> consumer) {
