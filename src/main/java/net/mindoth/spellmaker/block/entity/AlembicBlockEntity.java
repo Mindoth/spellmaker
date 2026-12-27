@@ -15,7 +15,9 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.Containers;
 import net.minecraft.world.MenuProvider;
+import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -189,6 +191,7 @@ public class AlembicBlockEntity extends BlockEntity implements MenuProvider {
     public AlembicBlockEntity(BlockPos pos, BlockState blockState) {
         super(ModBlocks.ALEMBIC_BLOCK_ENTITY.get(), pos, blockState);
         this.data = new ContainerData() {
+
             @Override
             public int get(int i) {
                 return switch (i) {
@@ -229,7 +232,7 @@ public class AlembicBlockEntity extends BlockEntity implements MenuProvider {
 
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        this.itemHandler.serializeNBT(registries);
+        tag.put("inventory", this.itemHandler.serializeNBT(registries));
         tag.putInt("alembic.lit_time_remaining", this.litTimeRemaining);
         tag.putInt("alembic.lit_total_time", this.litTotalTime);
         tag.putInt("alembic.cooking_time_spent", this.cookingTimer);
@@ -240,7 +243,7 @@ public class AlembicBlockEntity extends BlockEntity implements MenuProvider {
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
-        this.itemHandler.deserializeNBT(registries, tag);
+        this.itemHandler.deserializeNBT(registries, tag.getCompound("inventory"));
         this.litTimeRemaining = tag.getInt("alembic.lit_time_remaining");
         this.litTotalTime = tag.getInt("alembic.lit_total_time");
         this.cookingTimer = tag.getInt("alembic.cooking_time_spent");
@@ -256,5 +259,13 @@ public class AlembicBlockEntity extends BlockEntity implements MenuProvider {
     @Override
     public Packet<ClientGamePacketListener> getUpdatePacket() {
         return ClientboundBlockEntityDataPacket.create(this);
+    }
+
+    public void drops() {
+        SimpleContainer inventory = new SimpleContainer(this.itemHandler.getSlots());
+        for ( int i = 0; i < this.itemHandler.getSlots(); i++ ) {
+            inventory.setItem(i, this.itemHandler.getStackInSlot(i));
+        }
+        Containers.dropContents(this.level, this.worldPosition, inventory);
     }
 }

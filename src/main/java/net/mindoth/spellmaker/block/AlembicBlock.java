@@ -12,7 +12,6 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Player;
@@ -31,6 +30,7 @@ import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import org.jetbrains.annotations.Nullable;
 
+@SuppressWarnings("deprecation")
 public class AlembicBlock extends BaseEntityBlock {
 
     public static final EnumProperty<Direction> FACING;
@@ -48,10 +48,9 @@ public class AlembicBlock extends BaseEntityBlock {
         return CODEC;
     }
 
-    @Nullable
     @Override
-    public BlockEntity newBlockEntity(BlockPos blockPos, BlockState blockState) {
-        return new AlembicBlockEntity(blockPos, blockState);
+    public BlockState getStateForPlacement(BlockPlaceContext context) {
+        return this.defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite());
     }
 
     @Override
@@ -59,15 +58,12 @@ public class AlembicBlock extends BaseEntityBlock {
         return RenderShape.MODEL;
     }
 
-    public BlockState getStateForPlacement(BlockPlaceContext context) {
-        return this.defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite());
-    }
-
+    @Override
     protected BlockState rotate(BlockState state, Rotation rotation) {
         return state.setValue(FACING, rotation.rotate(state.getValue(FACING)));
     }
 
-    @SuppressWarnings("deprecation")
+    @Override
     protected BlockState mirror(BlockState state, Mirror mirror) {
         return state.rotate(mirror.getRotation(state.getValue(FACING)));
     }
@@ -77,15 +73,15 @@ public class AlembicBlock extends BaseEntityBlock {
         builder.add(FACING, LIT);
     }
 
+    static {
+        FACING = HorizontalDirectionalBlock.FACING;
+        LIT = BlockStateProperties.LIT;
+    }
+
+    @Nullable
     @Override
-    protected ItemInteractionResult useItemOn(ItemStack pStack, BlockState pState, Level pLevel, BlockPos pPos, Player pPlayer, InteractionHand pHand, BlockHitResult pHitResult) {
-        if ( !pLevel.isClientSide() ) {
-            BlockEntity entity = pLevel.getBlockEntity(pPos);
-            if ( entity instanceof AlembicBlockEntity alembicBlockEntity && pPlayer instanceof ServerPlayer player ) {
-                player.openMenu(new SimpleMenuProvider(alembicBlockEntity, Component.translatable("container.spellmaker.alembic")), pPos);
-            }
-        }
-        return ItemInteractionResult.SUCCESS;
+    public BlockEntity newBlockEntity(BlockPos blockPos, BlockState blockState) {
+        return new AlembicBlockEntity(blockPos, blockState);
     }
 
     @Nullable
@@ -96,9 +92,26 @@ public class AlembicBlock extends BaseEntityBlock {
                 (level1, blockPos, blockState, blockEntity) -> blockEntity.tick(level1, blockPos, blockState));
     }
 
-    static {
-        FACING = HorizontalDirectionalBlock.FACING;
-        LIT = BlockStateProperties.LIT;
+    @Override
+    protected ItemInteractionResult useItemOn(ItemStack pStack, BlockState pState, Level pLevel, BlockPos pPos, Player pPlayer, InteractionHand pHand, BlockHitResult pHitResult) {
+        if ( !pLevel.isClientSide() ) {
+            BlockEntity entity = pLevel.getBlockEntity(pPos);
+            if ( entity instanceof AlembicBlockEntity alembicBlockEntity && pPlayer instanceof ServerPlayer player ) {
+                player.openMenu(new SimpleMenuProvider(alembicBlockEntity, Component.translatable("container.spellmaker.alembic")), pPos);
+            }
+        }
+        return ItemInteractionResult.sidedSuccess(pLevel.isClientSide());
+    }
+
+    @Override
+    public void onRemove(BlockState pState, Level pLevel, BlockPos pPos, BlockState pNewState, boolean pIsMoving) {
+        if ( pState.getBlock() != pNewState.getBlock() ) {
+            BlockEntity blockEntity = pLevel.getBlockEntity(pPos);
+            if ( blockEntity instanceof AlembicBlockEntity alembicBlockEntity ) {
+                alembicBlockEntity.drops();
+            }
+        }
+        super.onRemove(pState, pLevel, pPos, pNewState, pIsMoving);
     }
 
     @Override

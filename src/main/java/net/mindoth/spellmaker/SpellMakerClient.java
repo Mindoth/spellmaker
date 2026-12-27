@@ -42,17 +42,17 @@ import net.neoforged.neoforge.client.settings.KeyConflictContext;
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.lwjgl.glfw.GLFW;
 
+@SuppressWarnings({"deprecation", "removal"})
 public class SpellMakerClient {
 
     public static void registerHandlers(IEventBus modBus, ModContainer modContainer) {
         modBus.addListener(SpellMakerClient::clientSetup);
+        modBus.addListener(SpellMakerClient::registerItemColors);
         modBus.addListener(SpellMakerClient::registerEntityRenderers);
         modBus.addListener(SpellMakerClient::registerLayerDefinitions);
-        modBus.addListener(SpellMakerClient::registerItemColors);
         modContainer.registerConfig(ModConfig.Type.CLIENT, ModClientConfig.SPEC);
     }
 
-    @SuppressWarnings("deprecation")
     public static void clientSetup(FMLClientSetupEvent event) {
         ItemBlockRenderTypes.setRenderLayer(ModBlocks.ARCANE_GLASS.get(), RenderType.translucent());
     }
@@ -116,7 +116,6 @@ public class SpellMakerClient {
     public static final KeyMapping OPEN_SPELL_BOOK = new KeyMapping(KEY_OPEN_SPELL_BOOK, KeyConflictContext.IN_GAME, InputConstants.Type.KEYSYM,
             GLFW.GLFW_KEY_B, KEY_CATEGORY_SPELLMAKER);
 
-    @SuppressWarnings("removal")
     @EventBusSubscriber(modid = SpellMaker.MOD_ID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
     public static class ClientModBusEvents {
 
