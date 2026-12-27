@@ -38,7 +38,9 @@ public abstract class AbstractSpellEntity extends Projectile {
     @Override
     public void tick() {
         super.tick();
-        if ( level().isClientSide() ) doClientTickEffects();
+        if ( level().isClientSide() ) {
+            doClientTickEffects();
+        }
         if ( !level().isClientSide() ) {
             doTickEffects();
             if ( this.tickCount > getLife() ) doExpirationEffects();

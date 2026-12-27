@@ -38,13 +38,16 @@ import java.util.List;
 public class SpellMakingMenu extends AbstractContainerMenu {
 
     public class ParchmentSlot extends Slot {
+
         public ParchmentSlot(Container pContainer, int pSlot, int pXPosition, int pYPosition) {
             super(pContainer, pSlot, pXPosition, pYPosition);
         }
+
         @Override
         public boolean mayPlace(ItemStack stack) {
             return !this.hasItem() && stack.getItem() instanceof ParchmentItem;
         }
+
         @Override
         public int getMaxStackSize() {
             return 1;
@@ -52,20 +55,25 @@ public class SpellMakingMenu extends AbstractContainerMenu {
     }
 
     public class SigilSlot extends Slot {
+
         public boolean isOpen;
+
         public SigilSlot(Container pContainer, int pSlot, int pX, int pY, boolean isOpen) {
             super(pContainer, pSlot, pX, pY);
             this.isOpen = isOpen;
         }
+
         @Override
         public boolean mayPlace(ItemStack stack) {
             return this.isOpen && stack.getItem() instanceof AbstractSigilItem;
         }
+
         @Override
         public void setByPlayer(ItemStack pStack) {
             resetStatsForSlot(getSlotIndex());
             super.setByPlayer(pStack);
         }
+
         @Override
         public int getMaxStackSize() {
             return 1;
@@ -88,6 +96,7 @@ public class SpellMakingMenu extends AbstractContainerMenu {
     }
 
     private final Container craftSlots = new SimpleContainer(4) {
+
         @Override
         public void setChanged() {
             super.setChanged();
@@ -385,7 +394,6 @@ public class SpellMakingMenu extends AbstractContainerMenu {
         return CUSTOM_INVENTORY_FIRST_SLOT_INDEX;
     }
 
-    //TODO: Fix shift-clicking parchment to not move whole stack
     @Override
     public ItemStack quickMoveStack(Player player, int index) {
         Slot slot = slots.get(index);

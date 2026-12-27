@@ -21,7 +21,7 @@ public class ModArmorMaterials {
                 attribute.put(ArmorType.CHESTPLATE, 6);
                 attribute.put(ArmorType.HELMET, 2);
                 attribute.put(ArmorType.BODY, 5);
-            }), 25, SoundEvents.ARMOR_EQUIP_LEATHER,
+            }), 25, SoundEvents.ARMOR_EQUIP_IRON,
             0, 0, ModTags.Items.ARCANUM_REPAIRABLE,
             ResourceKey.create(EquipmentAssets.ROOT_ID, Identifier.fromNamespaceAndPath(SpellMaker.MOD_ID, "arcanum")));
 

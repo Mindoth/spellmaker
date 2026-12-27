@@ -12,6 +12,6 @@ public class WoolRobeItem extends MagickArmorItem implements AdaptiveModelArmor 
 
     @Override
     public ModArmorItem hoodItem() {
-        return (ModArmorItem) ModItems.WOOL_ROBE_HOOD.get();
+        return (ModArmorItem)ModItems.WOOL_ROBE_HOOD.get();
     }
 }

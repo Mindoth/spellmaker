@@ -30,6 +30,7 @@ import java.util.Objects;
 
 @EventBusSubscriber(modid = SpellMaker.MOD_ID)
 public class PolymorphEffect extends MobEffect implements SyncedMobEffect {
+
     public PolymorphEffect(MobEffectCategory pCategory, int pColor) {
         super(pCategory, pColor);
     }

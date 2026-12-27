@@ -1,7 +1,7 @@
 package net.mindoth.spellmaker.item.weapon;
 
+import net.mindoth.spellmaker.item.MagickItem;
 import net.mindoth.spellmaker.item.armor.AttributeContainer;
-import net.mindoth.spellmaker.registries.ModAttributes;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -9,7 +9,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 
-public class MagickWeaponItem extends Item {
+public class MagickWeaponItem extends Item implements MagickItem {
 
     public MagickWeaponItem(Properties properties, float damage, float speed, AttributeContainer... extraAttributes) {
         super(properties.attributes(magickWeapon(damage, speed, extraAttributes)));
@@ -28,10 +28,5 @@ public class MagickWeaponItem extends Item {
         }
 
         return builder.build();
-    }
-
-    public static AttributeContainer[] withMagickAttributes(int mana, double discount) {
-        return new AttributeContainer[] { new AttributeContainer(ModAttributes.MANA_MAX, mana, AttributeModifier.Operation.ADD_VALUE),
-                new AttributeContainer(ModAttributes.MANA_COST_MULTIPLIER, discount, AttributeModifier.Operation.ADD_MULTIPLIED_BASE) };
     }
 }

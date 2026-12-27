@@ -3,6 +3,7 @@ package net.mindoth.spellmaker.registries;
 import net.mindoth.spellmaker.SpellMaker;
 import net.mindoth.spellmaker.item.ArcanePotionItem;
 import net.mindoth.spellmaker.item.FlaskItem;
+import net.mindoth.spellmaker.item.MagickItem;
 import net.mindoth.spellmaker.item.ParchmentItem;
 import net.mindoth.spellmaker.item.armor.*;
 import net.mindoth.spellmaker.item.sigil.*;
@@ -23,8 +24,6 @@ import net.minecraft.world.item.component.Consumables;
 import net.minecraft.world.item.equipment.ArmorType;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
-
-import static net.mindoth.spellmaker.item.armor.ModArmorItem.withMagickAttributes;
 
 public class ModItems {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(SpellMaker.MOD_ID);
@@ -90,16 +89,21 @@ public class ModItems {
                     0.7F, 0.7F, 3.5F, 13.0F, 8.5F, 5.1F, 13.37F, 4.67F))));
 
     public static final DeferredItem<Item> ARCANUM_HELMET = ITEMS.registerItem("arcanum_helmet",
-            (properties) -> new MagickArmorItem(properties, ModArmorMaterials.ARCANUM_MATERIAL, ArmorType.HELMET, withMagickAttributes(15, 0, 0, 0)));
+            (properties) -> new MagickArmorItem(properties, ModArmorMaterials.ARCANUM_MATERIAL, ArmorType.HELMET,
+                    MagickItem.withMagickAttributes(15, 0, 0, 0)));
 
     public static final DeferredItem<Item> ARCANUM_CHESTPLATE = ITEMS.registerItem("arcanum_chestplate",
-            (properties) -> new MagickArmorItem(properties, ModArmorMaterials.ARCANUM_MATERIAL, ArmorType.CHESTPLATE, withMagickAttributes(40, 0, 0, 0)));
+            (properties) -> new MagickArmorItem(properties, ModArmorMaterials.ARCANUM_MATERIAL, ArmorType.CHESTPLATE,
+                    MagickItem.withMagickAttributes(40, 0, 0, 0)));
 
     public static final DeferredItem<Item> ARCANUM_LEGGINGS = ITEMS.registerItem("arcanum_leggings",
-            (properties) -> new MagickArmorItem(properties, ModArmorMaterials.ARCANUM_MATERIAL, ArmorType.LEGGINGS, withMagickAttributes(30, 0, 0, 0)));
+            (properties) -> new MagickArmorItem(properties, ModArmorMaterials.ARCANUM_MATERIAL, ArmorType.LEGGINGS,
+                    MagickItem.withMagickAttributes(30, 0, 0, 0)));
 
     public static final DeferredItem<Item> ARCANUM_BOOTS = ITEMS.registerItem("arcanum_boots",
-            (properties) -> new MagickArmorItem(properties, ModArmorMaterials.ARCANUM_MATERIAL, ArmorType.BOOTS, withMagickAttributes(15, 0, 0, 0)));
+            (properties) -> new MagickArmorItem(properties, ModArmorMaterials.ARCANUM_MATERIAL, ArmorType.BOOTS,
+                    MagickItem.withMagickAttributes(15, 0, 0, 0)));
+
 
     public static final DeferredItem<Item> SPELL_BOOK = ITEMS.registerItem("spell_book",
             (properties) -> new SpellBookItem(properties));
@@ -108,52 +112,69 @@ public class ModItems {
             (properties) -> new StaffItem(properties.durability(128), 0, 0));
 
     public static final DeferredItem<Item> GOLDEN_STAFF = ITEMS.registerItem("golden_staff",
-            (properties) -> new StaffItem(properties.durability(512), 0, 0, withMagickAttributes(0, 0, 0.05D, 0)));
+            (properties) -> new StaffItem(properties.durability(512), 0, 0,
+                    MagickItem.withMagickAttributes(0, 0, 0.05D, 0)));
 
     public static final DeferredItem<Item> NETHERITE_STAFF = ITEMS.registerItem("netherite_staff",
-            (properties) -> new StaffItem(properties.durability(1024).fireResistant(), 0, 0, withMagickAttributes(0, 0, 0.1D, 0)));
+            (properties) -> new StaffItem(properties.durability(1024).fireResistant(), 0, 0,
+                    MagickItem.withMagickAttributes(0, 0, 0.1D, 0)));
+
 
     public static final DeferredItem<Item> WOOL_ROBE_HOOD = ITEMS.registerItem("wool_robe_hood",
-            (properties) -> new WoolRobeItem(properties, ModArmorMaterials.WOOL_ROBE_MATERIAL, ArmorType.HELMET, withMagickAttributes(15, 1, 0, 0)));
+            (properties) -> new WoolRobeItem(properties, ModArmorMaterials.WOOL_ROBE_MATERIAL, ArmorType.HELMET,
+                    MagickItem.withMagickAttributes(15, 1, 0, 0)));
 
     public static final DeferredItem<Item> WOOL_ROBE_HAT = ITEMS.registerItem("wool_robe_hat",
-            (properties) -> new WoolRobeItem(properties, ModArmorMaterials.WOOL_ROBE_MATERIAL, ArmorType.HELMET, withMagickAttributes(15, 1, 0, 0)));
+            (properties) -> new WoolRobeItem(properties, ModArmorMaterials.WOOL_ROBE_MATERIAL, ArmorType.HELMET,
+                    MagickItem.withMagickAttributes(15, 1, 0, 0)));
 
     public static final DeferredItem<Item> WOOL_ROBE_TOP = ITEMS.registerItem("wool_robe_top",
-            (properties) -> new WoolRobeItem(properties, ModArmorMaterials.WOOL_ROBE_MATERIAL, ArmorType.CHESTPLATE, withMagickAttributes(40, 1, 0, 0)));
+            (properties) -> new WoolRobeItem(properties, ModArmorMaterials.WOOL_ROBE_MATERIAL, ArmorType.CHESTPLATE,
+                    MagickItem.withMagickAttributes(40, 1, 0, 0)));
 
     public static final DeferredItem<Item> WOOL_ROBE_BOTTOM = ITEMS.registerItem("wool_robe_bottom",
-            (properties) -> new WoolRobeItem(properties, ModArmorMaterials.WOOL_ROBE_MATERIAL, ArmorType.LEGGINGS, withMagickAttributes(30, 1, 0, 0)));
+            (properties) -> new WoolRobeItem(properties, ModArmorMaterials.WOOL_ROBE_MATERIAL, ArmorType.LEGGINGS,
+                    MagickItem.withMagickAttributes(30, 1, 0, 0)));
 
     public static final DeferredItem<Item> WOOL_ROBE_BOOTS = ITEMS.registerItem("wool_robe_boots",
-            (properties) -> new WoolRobeItem(properties, ModArmorMaterials.WOOL_ROBE_MATERIAL, ArmorType.BOOTS, withMagickAttributes(15, 1, 0, 0)));
+            (properties) -> new WoolRobeItem(properties, ModArmorMaterials.WOOL_ROBE_MATERIAL, ArmorType.BOOTS,
+                    MagickItem.withMagickAttributes(15, 1, 0, 0)));
 
     public static final DeferredItem<Item> ARCANE_ROBE_HOOD = ITEMS.registerItem("arcane_robe_hood",
-            (properties) -> new ArcaneRobeItem(properties, ModArmorMaterials.ARCANE_ROBE_MATERIAL, ArmorType.HELMET, withMagickAttributes(30, 1, 0.05D, 0)));
+            (properties) -> new ArcaneRobeItem(properties, ModArmorMaterials.ARCANE_ROBE_MATERIAL, ArmorType.HELMET,
+                    MagickItem.withMagickAttributes(30, 1, 0.05D, 0)));
 
     public static final DeferredItem<Item> ARCANE_ROBE_HAT = ITEMS.registerItem("arcane_robe_hat",
-            (properties) -> new ArcaneRobeItem(properties, ModArmorMaterials.ARCANE_ROBE_MATERIAL, ArmorType.HELMET, withMagickAttributes(30, 1, 0.05D, 0)));
+            (properties) -> new ArcaneRobeItem(properties, ModArmorMaterials.ARCANE_ROBE_MATERIAL, ArmorType.HELMET,
+                    MagickItem.withMagickAttributes(30, 1, 0.05D, 0)));
 
     public static final DeferredItem<Item> ARCANE_ROBE_TOP = ITEMS.registerItem("arcane_robe_top",
-            (properties) -> new ArcaneRobeItem(properties, ModArmorMaterials.ARCANE_ROBE_MATERIAL, ArmorType.CHESTPLATE, withMagickAttributes(80, 1, 0.05D, 0)));
+            (properties) -> new ArcaneRobeItem(properties, ModArmorMaterials.ARCANE_ROBE_MATERIAL, ArmorType.CHESTPLATE,
+                    MagickItem.withMagickAttributes(80, 1, 0.05D, 0)));
 
     public static final DeferredItem<Item> ARCANE_ROBE_BOTTOM = ITEMS.registerItem("arcane_robe_bottom",
-            (properties) -> new ArcaneRobeItem(properties, ModArmorMaterials.ARCANE_ROBE_MATERIAL, ArmorType.LEGGINGS, withMagickAttributes(60, 1, 0.05D, 0)));
+            (properties) -> new ArcaneRobeItem(properties, ModArmorMaterials.ARCANE_ROBE_MATERIAL, ArmorType.LEGGINGS,
+                    MagickItem.withMagickAttributes(60, 1, 0.05D, 0)));
 
     public static final DeferredItem<Item> ARCANE_ROBE_BOOTS = ITEMS.registerItem("arcane_robe_boots",
-            (properties) -> new ArcaneRobeItem(properties, ModArmorMaterials.ARCANE_ROBE_MATERIAL, ArmorType.BOOTS, withMagickAttributes(30, 1, 0.05D, 0)));
+            (properties) -> new ArcaneRobeItem(properties, ModArmorMaterials.ARCANE_ROBE_MATERIAL, ArmorType.BOOTS,
+                    MagickItem.withMagickAttributes(30, 1, 0.05D, 0)));
 
     public static final DeferredItem<Item> FOREST_ROBE_HOOD = ITEMS.registerItem("forest_robe_hood",
-            (properties) -> new ForestRobeItem(properties, ModArmorMaterials.FOREST_ROBE_MATERIAL, ArmorType.HELMET, withMagickAttributes(30, 2, 0, 0.5D)));
+            (properties) -> new ForestRobeItem(properties, ModArmorMaterials.FOREST_ROBE_MATERIAL, ArmorType.HELMET,
+                    MagickItem.withMagickAttributes(30, 2, 0, 0.5D)));
 
     public static final DeferredItem<Item> FOREST_ROBE_TOP = ITEMS.registerItem("forest_robe_top",
-            (properties) -> new ForestRobeItem(properties, ModArmorMaterials.FOREST_ROBE_MATERIAL, ArmorType.CHESTPLATE, withMagickAttributes(80, 2, 0, 0.5D)));
+            (properties) -> new ForestRobeItem(properties, ModArmorMaterials.FOREST_ROBE_MATERIAL, ArmorType.CHESTPLATE,
+                    MagickItem.withMagickAttributes(80, 2, 0, 0.5D)));
 
     public static final DeferredItem<Item> FOREST_ROBE_BOTTOM = ITEMS.registerItem("forest_robe_bottom",
-            (properties) -> new ForestRobeItem(properties, ModArmorMaterials.FOREST_ROBE_MATERIAL, ArmorType.LEGGINGS, withMagickAttributes(60, 2, 0, 0.5D)));
+            (properties) -> new ForestRobeItem(properties, ModArmorMaterials.FOREST_ROBE_MATERIAL, ArmorType.LEGGINGS,
+                    MagickItem.withMagickAttributes(60, 2, 0, 0.5D)));
 
     public static final DeferredItem<Item> FOREST_ROBE_BOOTS = ITEMS.registerItem("forest_robe_boots",
-            (properties) -> new ForestRobeItem(properties, ModArmorMaterials.FOREST_ROBE_MATERIAL, ArmorType.BOOTS, withMagickAttributes(30, 2, 0, 0.5D)));
+            (properties) -> new ForestRobeItem(properties, ModArmorMaterials.FOREST_ROBE_MATERIAL, ArmorType.BOOTS,
+                    MagickItem.withMagickAttributes(30, 2, 0, 0.5D)));
 
     //Sigils
 

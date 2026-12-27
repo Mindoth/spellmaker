@@ -1,7 +1,6 @@
 package net.mindoth.spellmaker.client.gui.menu;
 
 import net.mindoth.spellmaker.block.entity.AlembicBlockEntity;
-import net.mindoth.spellmaker.recipe.DistillingRecipe;
 import net.mindoth.spellmaker.registries.ModBlocks;
 import net.mindoth.spellmaker.registries.ModRecipes;
 import net.minecraft.network.FriendlyByteBuf;
@@ -73,7 +72,7 @@ public abstract class AbstractAlembicMenu extends AbstractContainerMenu {
     }
 
     public boolean isCrafting() {
-        return data.get(2) > 0;
+        return this.data.get(2) > 0;
     }
 
     public float getBurnProgress() {
@@ -100,7 +99,7 @@ public abstract class AbstractAlembicMenu extends AbstractContainerMenu {
     private static final int VANILLA_SLOT_COUNT = HOTBAR_SLOT_COUNT + PLAYER_INVENTORY_SLOT_COUNT;
     private static final int VANILLA_FIRST_SLOT_INDEX = 0;
     private static final int CUSTOM_INVENTORY_FIRST_SLOT_INDEX = VANILLA_FIRST_SLOT_INDEX + VANILLA_SLOT_COUNT;
-    private static final int CUSTOM_INVENTORY_SLOT_COUNT = 5;
+    private static final int CUSTOM_INVENTORY_SLOT_COUNT = 7;
     private static final int CUSTOM_INVENTORY_LAST_SLOT_INDEX = CUSTOM_INVENTORY_FIRST_SLOT_INDEX + CUSTOM_INVENTORY_SLOT_COUNT - 1;
 
     @Override
@@ -110,7 +109,7 @@ public abstract class AbstractAlembicMenu extends AbstractContainerMenu {
         ItemStack stack = slot.getItem();
         ItemStack copy = stack.copy();
 
-        if ( index >= 38 && index < 42 ) {
+        if ( index >= CUSTOM_INVENTORY_FIRST_SLOT_INDEX && index <= CUSTOM_INVENTORY_LAST_SLOT_INDEX ) {
             if ( !moveItemStackTo(stack, VANILLA_FIRST_SLOT_INDEX, VANILLA_FIRST_SLOT_INDEX + VANILLA_SLOT_COUNT, true) ) {
                 return ItemStack.EMPTY;
             }
@@ -163,6 +162,6 @@ public abstract class AbstractAlembicMenu extends AbstractContainerMenu {
 
     @Override
     public boolean stillValid(Player pPlayer) {
-        return stillValid(ContainerLevelAccess.create(level, this.blockEntity.getBlockPos()), pPlayer, ModBlocks.ALEMBIC.get());
+        return stillValid(ContainerLevelAccess.create(this.level, this.blockEntity.getBlockPos()), pPlayer, ModBlocks.ALEMBIC.get());
     }
 }

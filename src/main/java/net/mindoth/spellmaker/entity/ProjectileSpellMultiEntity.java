@@ -127,7 +127,8 @@ public class ProjectileSpellMultiEntity extends AbstractSpellEntity {
                     float randZ = (float)((Math.random() * (sphereSize - (-sphereSize))) + (-sphereSize));
                     int life = 4;
                     world.addParticle(EmberParticleProvider.createData(LightEvents.getParticleColor(getParticleStats()), particleSize, life, true, LightEvents.getParticleType(getParticleStats())),
-                            true, true, pos.x + randX + d5 * (double)j / 4.0D, pos.y + randY + d6 * (double)j / 4.0D, pos.z + randZ + d1 * (double)j / 4.0D, 0, 0, 0);
+                            true, true, pos.x + randX + d5 * (double)j / 4.0D, pos.y + randY + d6 * (double)j / 4.0D, pos.z + randZ + d1 * (double)j / 4.0D,
+                            0, 0, 0);
                 }
                 float particleSize = 0.25F;
                 int life = 1 + new Random().nextInt(11);

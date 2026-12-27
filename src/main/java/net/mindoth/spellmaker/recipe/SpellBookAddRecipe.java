@@ -46,7 +46,7 @@ public class SpellBookAddRecipe extends CustomRecipe {
             if ( !stack.isEmpty() ) {
                 CompoundTag tag = ModData.getLegacyTag(stack);
                 boolean paperHasSpell = tag != null && tag.contains(ParchmentItem.NBT_KEY_SPELL_FORM);
-                if ( stack.getItem() instanceof SpellBookItem) bookList.add(stack);
+                if ( stack.getItem() instanceof SpellBookItem ) bookList.add(stack);
                 else if ( stack.getItem() instanceof ParchmentItem && paperHasSpell ) paperList.add(stack);
                 else restList.add(stack);
             }

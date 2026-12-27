@@ -255,8 +255,10 @@ public class SpellMakingScreen extends AbstractContainerScreen<SpellMakingMenu> 
         this.extractContents(graphics, mouseX, mouseY, partialTicks);
         this.name.extractRenderState(graphics, mouseX, mouseY, partialTicks);
         extractTooltip(graphics, mouseX, mouseY);
+
         int x = (this.width - this.imageWidth) / 2;
         int y = (this.height - this.imageHeight) / 2;
+
         //Spell Form buttons
         if ( this.menu.isReadyToMake() ) {
             renderArrowButton(this.leftSpellFormButton, graphics, x + LEFT_SPELL_FORM_BUTTON_OFFSET_X, y + SPELL_FORM_BUTTON_OFFSET_Y, 176,

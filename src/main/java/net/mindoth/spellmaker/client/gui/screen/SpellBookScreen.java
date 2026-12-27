@@ -133,7 +133,7 @@ public class SpellBookScreen extends AbstractModScreen {
         boolean isRightPage = false;
         int row = 0;
         int column = 0;
-        for (int i = 0; i < SpellBookItem.pageSize; i++ ) {
+        for ( int i = 0; i < SpellBookItem.pageSize; i++ ) {
             if ( column == SpellBookItem.maxColumns ) {
                 row++;
                 column = 0;
@@ -319,42 +319,7 @@ public class SpellBookScreen extends AbstractModScreen {
             graphics.text(this.font, pageNumTxt, pageNumX, y + this.arrowOffsetY, ARGB.opaque(0), false);
         }
 
-        iterateSpellListOver(graphics, mouseX, mouseY);
-    }
-
-    private void iterateSpellListOver(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
-        for ( List<ItemStack> page : this.pageList ) {
-            if ( this.spreadNumber == this.pageList.indexOf(page) ) {
-                boolean isRightPage = false;
-                int row = 0;
-                int column = 0;
-                for ( int i = 0; i < page.size(); i++ ) {
-                    ItemStack stack = page.get(i);
-                    //Spot calc
-                    if ( column == SpellBookItem.maxColumns ) {
-                        row++;
-                        column = 0;
-                        if ( row == SpellBookItem.maxRows ) {
-                            row = 0;
-                            isRightPage = !isRightPage;
-                        }
-                    }
-                    if ( stack.getItem() instanceof ParchmentItem ) {
-                        if ( this.slotButtonList.get(i).isHovered() ) {
-
-                            List<Component> components = getTooltipFromItem(this.minecraft, stack);
-                            List<ClientTooltipComponent> clientComponents = Lists.newArrayList();
-                            for ( Component component : components ) {
-                                clientComponents.add(ClientTooltipComponent.create(component.getVisualOrderText()));
-                            }
-                            graphics.tooltip(this.font, clientComponents, mouseX, mouseY,
-                                    DefaultTooltipPositioner.INSTANCE, stack.get(DataComponents.TOOLTIP_STYLE));
-                        }
-                    }
-                    column++;
-                }
-            }
-        }
+        //iterateSpellListOver(graphics, mouseX, mouseY);
     }
 
     private void iterateSpellList(GuiGraphicsExtractor graphics, int x, int y) {
@@ -376,8 +341,10 @@ public class SpellBookScreen extends AbstractModScreen {
                             isRightPage = !isRightPage;
                         }
                     }
+
                     int xPos = isRightPage ? x + (column * this.squareSpacingX) + this.rightButtonOffsetX : x + (column * this.squareSpacingX) + this.leftButtonOffsetX;
                     int yPos = y - 74 + (row * this.squareSpacingY) + this.yOffset;
+
                     if ( stack.getItem() instanceof ParchmentItem ) {
                         graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, xPos - 3, yPos - 9, 58, 180, 105, 34, 280, 280);
                         Component spellTitle = stack.has(DataComponents.CUSTOM_NAME) ? Component.literal(stack.getHoverName().getString())
@@ -416,6 +383,41 @@ public class SpellBookScreen extends AbstractModScreen {
                                 36, 180, 7, 11, 7, 280, 280);
                         renderTexture(this.downSwapButtonList.get(index), graphics, TEXTURE, newX - 1, yPos + 10,
                                 47, 180, 7, 11, 7, 280, 280);
+                    }
+                    column++;
+                }
+            }
+        }
+    }
+
+    private void iterateSpellListOver(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+        for ( List<ItemStack> page : this.pageList ) {
+            if ( this.spreadNumber == this.pageList.indexOf(page) ) {
+                boolean isRightPage = false;
+                int row = 0;
+                int column = 0;
+                for ( int i = 0; i < page.size(); i++ ) {
+                    ItemStack stack = page.get(i);
+                    //Spot calc
+                    if ( column == SpellBookItem.maxColumns ) {
+                        row++;
+                        column = 0;
+                        if ( row == SpellBookItem.maxRows ) {
+                            row = 0;
+                            isRightPage = !isRightPage;
+                        }
+                    }
+                    if ( stack.getItem() instanceof ParchmentItem ) {
+                        if ( this.slotButtonList.get(i).isHovered() ) {
+
+                            List<Component> components = getTooltipFromItem(this.minecraft, stack);
+                            List<ClientTooltipComponent> clientComponents = Lists.newArrayList();
+                            for ( Component component : components ) {
+                                clientComponents.add(ClientTooltipComponent.create(component.getVisualOrderText()));
+                            }
+                            graphics.tooltip(this.font, clientComponents, mouseX, mouseY,
+                                    DefaultTooltipPositioner.INSTANCE, stack.get(DataComponents.TOOLTIP_STYLE));
+                        }
                     }
                     column++;
                 }
