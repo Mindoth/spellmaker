@@ -13,7 +13,6 @@ import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.AbstractFurnaceBlock;
-import net.minecraft.world.level.block.FurnaceBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -26,7 +25,6 @@ public class CalcinatorBlock extends AbstractFurnaceBlock {
     public CalcinatorBlock(Properties pProperties) {
         super(pProperties);
     }
-
 
     public static final MapCodec<CalcinatorBlock> CODEC = simpleCodec(CalcinatorBlock::new);
 
@@ -42,8 +40,9 @@ public class CalcinatorBlock extends AbstractFurnaceBlock {
 
     @Override
     @Nullable
-    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level pLevel, BlockState pState, BlockEntityType<T> pBlockEntityType) {
-        return createFurnaceTicker(pLevel, pBlockEntityType, ModBlocks.CALCINATOR_BLOCK_ENTITY.get());
+    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> blockEntityType) {
+        if ( level.isClientSide() ) return null;
+        return createFurnaceTicker(level, blockEntityType, ModBlocks.CALCINATOR_BLOCK_ENTITY.get());
     }
 
     @Override
@@ -54,7 +53,7 @@ public class CalcinatorBlock extends AbstractFurnaceBlock {
 
     @Override
     public void animateTick(BlockState pState, Level pLevel, BlockPos pPos, RandomSource pRandom) {
-        if (pState.getValue(LIT)) {
+        if ( pState.getValue(LIT) ) {
             double d0 = (double)pPos.getX() + 0.5D;
             double d1 = (double)pPos.getY();
             double d2 = (double)pPos.getZ() + 0.5D;

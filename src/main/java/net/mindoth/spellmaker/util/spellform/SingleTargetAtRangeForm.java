@@ -1,17 +1,18 @@
 package net.mindoth.spellmaker.util.spellform;
 
-import com.google.common.collect.Lists;
 import net.mindoth.spellmaker.entity.AbstractSpellEntity;
 import net.mindoth.spellmaker.entity.ProjectileSpellSingleEntity;
 import net.mindoth.spellmaker.item.sigil.AbstractSigilItem;
 import net.mindoth.spellmaker.util.DataHelper;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
+import org.apache.commons.compress.utils.Lists;
 
 import java.util.LinkedHashMap;
 import java.util.List;
 
 public class SingleTargetAtRangeForm extends AbstractSpellForm {
+
     public SingleTargetAtRangeForm(float cost) {
         super(cost);
     }
@@ -26,7 +27,7 @@ public class SingleTargetAtRangeForm extends AbstractSpellForm {
         projectile.getEntityData().set(AbstractSpellEntity.BLUE, (int)Math.floor(getColorStats(map).get("blue")));
         projectile.getEntityData().set(AbstractSpellEntity.TYPE, (int)Math.floor(getColorStats(map).get("type")));
         projectile.getEntityData().set(AbstractSpellEntity.SIGIL_LIST, DataHelper.getStringFromSigilList(map.keySet().stream().toList()));
-        List<Integer> magnitudes = Lists.newArrayList();
+        List<Integer> magnitudes = org.apache.commons.compress.utils.Lists.newArrayList();
         List<Integer> durations = Lists.newArrayList();
         for ( AbstractSigilItem sigil : map.keySet() ) {
             magnitudes.add(map.get(sigil).get(0));

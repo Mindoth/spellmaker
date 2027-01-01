@@ -11,6 +11,7 @@ import net.minecraft.world.level.block.Block;
 import java.util.List;
 
 public class SleepSigilItem extends AbstractSigilItem {
+
     public SleepSigilItem(Properties pProperties, SpellColor color, int cost, int minMagnitude, int maxMagnitude, int magnitudeMultiplier, int minDuration, int maxDuration, int durationMultiplier) {
         super(pProperties, color, cost, minMagnitude, maxMagnitude, magnitudeMultiplier, minDuration, maxDuration, durationMultiplier);
     }
@@ -26,7 +27,7 @@ public class SleepSigilItem extends AbstractSigilItem {
         int duration = stats.get(1);
         int sleepTicks = duration * 20;
         if ( target instanceof LivingEntity living ) {
-            living.addEffect(new MobEffectInstance(ModEffects.SLEEP, sleepTicks, 0, false, false));
+            living.addEffect(new MobEffectInstance(ModEffects.SLEEP, sleepTicks, 0, false, false, true));
         }
     }
 }

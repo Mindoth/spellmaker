@@ -129,7 +129,7 @@ public class SpellBookScreen extends AbstractModScreen {
         boolean isRightPage = false;
         int row = 0;
         int column = 0;
-        for (int i = 0; i < SpellBookItem.pageSize; i++ ) {
+        for ( int i = 0; i < SpellBookItem.pageSize; i++ ) {
             if ( column == SpellBookItem.maxColumns ) {
                 row++;
                 column = 0;
@@ -304,6 +304,22 @@ public class SpellBookScreen extends AbstractModScreen {
         if ( this.leftArrow.visible ) renderTexture(this.leftArrow, graphics, TEXTURE, x + this.leftArrowOffsetX, y + this.arrowOffsetY,
                 18, 180, 10, 18, 10, 280, 280);
 
+        iterateSpellList(graphics, x, y);
+
+        //Page number
+        for ( int i = 0; i < 2; i++ ) {
+            int pageNum = this.spreadNumber * 2 + 1 + i;
+            Component pageNumTxt = Component.literal(String.valueOf(pageNum)).setStyle(Style.EMPTY.withBold(true));
+            int textX = x - (this.font.width(pageNumTxt) / 2);
+            int pageNumXOff = 67;
+            int pageNumX = pageNum % 2 == 0 ? textX + pageNumXOff : textX - pageNumXOff;
+            graphics.drawString(this.font, pageNumTxt, pageNumX, y + this.arrowOffsetY, 0, false);
+        }
+
+        //iterateSpellListOver(graphics, mouseX, mouseY);
+    }
+
+    private void iterateSpellList(GuiGraphics graphics, int x, int y) {
         boolean spellSelected = false;
         for ( List<ItemStack> page : this.pageList ) {
             if ( this.spreadNumber == this.pageList.indexOf(page) ) {
@@ -313,7 +329,6 @@ public class SpellBookScreen extends AbstractModScreen {
                 for ( int i = 0; i < page.size(); i++ ) {
                     ItemStack stack = page.get(i);
                     CompoundTag bookTag = ModData.getLegacyTag(this.book);
-
                     //Spot calc
                     if ( column == SpellBookItem.maxColumns ) {
                         row++;
@@ -334,7 +349,6 @@ public class SpellBookScreen extends AbstractModScreen {
                         int titleX = xPos + 61;
                         int titleY = yPos - 5;
                         renderSpellName(graphics, spellTitle, titleX, titleY);
-
                         //Selected Spell
                         if ( !spellSelected && !this.book.isEmpty() && bookTag != null && bookTag.contains(SpellBookItem.NBT_KEY_BOOK_SLOT) ) {
                             if ( getSelectedSlot() > -1 && getSelectedSlot() < this.itemList.size() && stack == this.scrollList.get(getSelectedSlot()) ) {
@@ -346,19 +360,17 @@ public class SpellBookScreen extends AbstractModScreen {
                             graphics.fill(RenderType.guiOverlay(), xPos + 22, yPos - 6, xPos + 99, yPos + 22, Integer.MIN_VALUE);
                         }
                     }
-
                     if ( stack.getItem() instanceof ParchmentItem ) {
                         if ( this.slotButtonList.get(i).isHovered() ) {
                             renderItemWithDecorations(graphics, stack, xPos, yPos);
                             graphics.fill(RenderType.guiOverlay(), xPos, yPos, xPos + 16, yPos + 16, Integer.MIN_VALUE);
-                            graphics.renderTooltip(this.font, stack, mouseX, mouseY);
+                            //graphics.renderTooltip(this.font, stack, mouseX, mouseY);
                         }
                         else {
                             ResourceLocation icon = getSpellIcon(stack);
                             graphics.blit(icon, xPos, yPos, 0, 0, 16, 16, 16, 16);
                         }
                     }
-
                     //Swap Arrows
                     if ( stack.getItem() instanceof ParchmentItem ) {
                         int index = i / SpellBookItem.maxColumns;
@@ -370,20 +382,9 @@ public class SpellBookScreen extends AbstractModScreen {
                         renderTexture(this.downSwapButtonList.get(index), graphics, TEXTURE, newX - 1, yPos + 10,
                                 47, 180, 7, 11, 7, 280, 280);
                     }
-
                     column++;
                 }
             }
-        }
-
-        //Page number
-        for ( int i = 0; i < 2; i++ ) {
-            int pageNum = this.spreadNumber * 2 + 1 + i;
-            Component pageNumTxt = Component.literal(String.valueOf(pageNum)).setStyle(Style.EMPTY.withBold(true));
-            int textX = x - (this.font.width(pageNumTxt) / 2);
-            int pageNumXOff = 67;
-            int pageNumX = pageNum % 2 == 0 ? textX + pageNumXOff : textX - pageNumXOff;
-            graphics.drawString(this.font, pageNumTxt, pageNumX, y + this.arrowOffsetY, 0, false);
         }
     }
 
@@ -409,7 +410,6 @@ public class SpellBookScreen extends AbstractModScreen {
         for ( int i = 0; i < nameLineList.size(); i++ ) {
             Component component = nameLineList.get(i);
             int height = titleY - (nameLineList.size() - 1) * 4;
-            //graphics.drawString(this.font, spellTitle, titleX - this.font.width(spellTitle) / 2, titleY, 0, false);
             graphics.drawString(this.font, component, titleX - this.font.width(component) / 2, height + this.font.lineHeight * (i + 1), 0, false);
         }
     }

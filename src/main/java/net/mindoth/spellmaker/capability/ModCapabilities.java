@@ -2,8 +2,10 @@ package net.mindoth.spellmaker.capability;
 
 import com.mojang.serialization.Codec;
 import net.mindoth.spellmaker.SpellMaker;
+import net.mindoth.spellmaker.item.MagickItem;
 import net.mindoth.spellmaker.network.SyncClientManaPacket;
 import net.mindoth.spellmaker.registries.ModAttributes;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -33,8 +35,11 @@ public class ModCapabilities {
             final double maxMana = player.getAttributeValue(ModAttributes.MANA_MAX);
             final double currentMana = player.getData(MAGICK_DATA);
             final double manaRegen = player.getAttributeValue(ModAttributes.MANA_REGENERATION);
-            if ( player.tickCount % 20 == 0 && currentMana < maxMana ) changeMana(player, manaRegen, maxMana);
-            if ( player.tickCount > 1 && currentMana > maxMana ) changeMana(holder, maxMana - currentMana, maxMana);
+            if ( player.tickCount > 1 && player.tickCount % 80 == 0 ) {
+                if ( currentMana < maxMana ) changeMana(player, manaRegen, maxMana);
+                else if ( currentMana > maxMana ) changeMana(holder, maxMana - currentMana, maxMana);
+                else MagickItem.repairEquipment((ServerLevel)event.getLevel(), player);
+            }
         });
     }
 

@@ -13,11 +13,10 @@
       "item": "spellmaker:wool_cloth"
     },
     "G": {
-      "item": "spellmaker:arcane_gem"
+      "item": "spellmaker:arcane_glass"
     }
   },
   "result": {
-    "id": "spellmaker:golden_staff",
-    "count": 1
+    "id": "spellmaker:golden_staff"
   }
 }

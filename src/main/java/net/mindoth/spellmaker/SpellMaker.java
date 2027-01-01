@@ -8,7 +8,6 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
-import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.registries.NewRegistryEvent;
 
 @Mod(SpellMaker.MOD_ID)
@@ -18,23 +17,27 @@ public class SpellMaker {
     public SpellMaker(IEventBus modBus, ModContainer modContainer, Dist dist) {
         if ( dist.isClient() ) SpellMakerClient.registerHandlers(modBus, modContainer);
         addRegistries(modBus);
-        modBus.addListener(this::registerRegistries);
+        addListeners(modBus);
     }
 
     private void addRegistries(final IEventBus modBus) {
         ModCreativeTab.CREATIVE_MODE_TABS.register(modBus);
         ModData.DATA_COMPONENT_TYPES.register(modBus);
         ModItems.ITEMS.register(modBus);
+        ModBlocks.register(modBus);
         ModArmorMaterials.ARMOR_MATERIALS.register(modBus);
-        ModBlocks.BLOCKS.register(modBus);
-        ModBlocks.BLOCK_ENTITIES.register(modBus);
         ModEntities.ENTITIES.register(modBus);
         ModEffects.EFFECTS.register(modBus);
         ModAttributes.ATTRIBUTES.register(modBus);
         ModMenus.MENUS.register(modBus);
-        ModRecipes.SERIALIZERS.register(modBus);
+        ModRecipes.register(modBus);
         ModCapabilities.ATTACHMENT_TYPES.register(modBus);
         ModSpellForms.SPELL_FORMS.register(modBus);
+        ModLootModifiers.LOOT_MODIFIER_SERIALIZERS.register(modBus);
+    }
+
+    private void addListeners(IEventBus modBus) {
+        modBus.addListener(this::registerRegistries);
     }
 
     private void registerRegistries(NewRegistryEvent event) {

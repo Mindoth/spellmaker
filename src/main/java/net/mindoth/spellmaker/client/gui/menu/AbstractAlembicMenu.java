@@ -1,0 +1,171 @@
+package net.mindoth.spellmaker.client.gui.menu;
+
+import net.mindoth.spellmaker.block.entity.AlembicBlockEntity;
+import net.mindoth.spellmaker.recipe.DistillingRecipe;
+import net.mindoth.spellmaker.registries.ModBlocks;
+import net.mindoth.spellmaker.registries.ModRecipes;
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.*;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.neoforged.neoforge.items.SlotItemHandler;
+
+import java.util.List;
+
+public abstract class AbstractAlembicMenu extends AbstractContainerMenu {
+
+    public final AlembicBlockEntity blockEntity;
+    private final Level level;
+    private final ContainerData data;
+
+    public AbstractAlembicMenu(MenuType<?> menuType, RecipeType<? extends DistillingRecipe> recipeType, int containerId, Inventory inventory, FriendlyByteBuf buf) {
+        this(menuType, recipeType, containerId, inventory, inventory.player.level().getBlockEntity(buf.readBlockPos()), new SimpleContainerData(7));
+    }
+
+    private final RecipeType<? extends DistillingRecipe> recipeType;
+
+    public AbstractAlembicMenu(MenuType<?> menuType, RecipeType<? extends DistillingRecipe> recipeType, int pContainerId, Inventory inventory, BlockEntity entity, ContainerData data) {
+        super(menuType, pContainerId);
+        this.blockEntity = ((AlembicBlockEntity) entity);
+        this.level = inventory.player.level();
+        this.data = data;
+
+        this.recipeType = recipeType;
+
+        addPlayerInventory(inventory);
+        addPlayerHotbar(inventory);
+
+        int INPUT_Y = 17;
+        int OUTPUT_ROW_UPPER = 26;
+        int OUTPUT_COLUMN_LEFT = 106;
+        int OUTPUT_ROW_LOWER = 44;
+        int OUTPUT_COLUMN_RIGHT = 124;
+        this.addSlot(new SlotItemHandler(this.blockEntity.itemHandler, 0, 47, INPUT_Y));
+        this.addSlot(new SlotItemHandler(this.blockEntity.itemHandler, 1, 65, INPUT_Y));
+        this.addSlot(new AlembicResultSlot(this.blockEntity.itemHandler, 2, OUTPUT_COLUMN_LEFT, OUTPUT_ROW_UPPER));
+        this.addSlot(new AlembicResultSlot(this.blockEntity.itemHandler, 3, OUTPUT_COLUMN_RIGHT, OUTPUT_ROW_UPPER));
+        this.addSlot(new AlembicResultSlot(this.blockEntity.itemHandler, 4, OUTPUT_COLUMN_LEFT, OUTPUT_ROW_LOWER));
+        this.addSlot(new AlembicResultSlot(this.blockEntity.itemHandler, 5, OUTPUT_COLUMN_RIGHT, OUTPUT_ROW_LOWER));
+        this.addSlot(new AlembicFuelSlot(this, this.blockEntity.itemHandler, 6, 56, 53));
+
+        addDataSlots(data);
+    }
+
+    private void addPlayerInventory(Inventory inventory) {
+        for ( int i = 0; i < 3; ++i ) {
+            for ( int l = 0; l < 9; ++l ) {
+                this.addSlot(new Slot(inventory, l + i * 9 + 9, 8 + l * 18, 84 + i * 18));
+            }
+        }
+    }
+
+    private void addPlayerHotbar(Inventory inventory) {
+        for ( int i = 0; i < 9; ++i ) {
+            this.addSlot(new Slot(inventory, i, 8 + i * 18, 142));
+        }
+    }
+
+    public boolean isCrafting() {
+        return this.data.get(2) > 0;
+    }
+
+    public float getBurnProgress() {
+        int current = this.data.get(2);
+        int total = this.data.get(3);
+        return total != 0 && current != 0 ? Mth.clamp((float)current / (float)total, 0.0F, 1.0F) : 0.0F;
+    }
+
+    public boolean isLit() {
+        return this.data.get(0) > 0;
+    }
+
+    public float getLitProgress() {
+        int litDuration = this.data.get(1);
+        if ( litDuration == 0 ) litDuration = 200;
+
+        return Mth.clamp((float)this.data.get(0) / (float)litDuration, 0.0F, 1.0F);
+    }
+
+    private static final int HOTBAR_SLOT_COUNT = 9;
+    private static final int PLAYER_INVENTORY_ROW_COUNT = 3;
+    private static final int PLAYER_INVENTORY_COLUMN_COUNT = 9;
+    private static final int PLAYER_INVENTORY_SLOT_COUNT = PLAYER_INVENTORY_COLUMN_COUNT * PLAYER_INVENTORY_ROW_COUNT;
+    private static final int VANILLA_SLOT_COUNT = HOTBAR_SLOT_COUNT + PLAYER_INVENTORY_SLOT_COUNT;
+    private static final int VANILLA_FIRST_SLOT_INDEX = 0;
+    private static final int CUSTOM_INVENTORY_FIRST_SLOT_INDEX = VANILLA_FIRST_SLOT_INDEX + VANILLA_SLOT_COUNT;
+    private static final int CUSTOM_INVENTORY_SLOT_COUNT = 7;
+    private static final int CUSTOM_INVENTORY_LAST_SLOT_INDEX = CUSTOM_INVENTORY_FIRST_SLOT_INDEX + CUSTOM_INVENTORY_SLOT_COUNT - 1;
+
+    @Override
+    public ItemStack quickMoveStack(Player player, int index) {
+        Slot slot = slots.get(index);
+        if ( slot == null || !slot.hasItem() ) return ItemStack.EMPTY;
+        ItemStack stack = slot.getItem();
+        ItemStack copy = stack.copy();
+
+        if ( index >= CUSTOM_INVENTORY_FIRST_SLOT_INDEX && index <= CUSTOM_INVENTORY_LAST_SLOT_INDEX ) {
+            if ( !moveItemStackTo(stack, VANILLA_FIRST_SLOT_INDEX, VANILLA_FIRST_SLOT_INDEX + VANILLA_SLOT_COUNT, true) ) {
+                return ItemStack.EMPTY;
+            }
+            slot.onQuickCraft(stack, copy);
+        }
+        else if ( index < VANILLA_FIRST_SLOT_INDEX + VANILLA_SLOT_COUNT ) {
+            if ( canDistill(stack) ) {
+                if ( !moveItemStackTo(stack, CUSTOM_INVENTORY_FIRST_SLOT_INDEX, CUSTOM_INVENTORY_FIRST_SLOT_INDEX + CUSTOM_INVENTORY_SLOT_COUNT, false) ) {
+                    return ItemStack.EMPTY;
+                }
+            }
+            else if ( isFuel(stack) ) {
+                if ( !moveItemStackTo(stack, CUSTOM_INVENTORY_LAST_SLOT_INDEX, CUSTOM_INVENTORY_FIRST_SLOT_INDEX + CUSTOM_INVENTORY_SLOT_COUNT, false) ) {
+                    return ItemStack.EMPTY;
+                }
+            }
+            else if ( index >= VANILLA_FIRST_SLOT_INDEX && index < PLAYER_INVENTORY_SLOT_COUNT ) {
+                if ( !moveItemStackTo(stack, PLAYER_INVENTORY_SLOT_COUNT, VANILLA_SLOT_COUNT, false) ) {
+                    return ItemStack.EMPTY;
+                }
+            }
+            else if ( index >= PLAYER_INVENTORY_SLOT_COUNT && index < VANILLA_SLOT_COUNT ) {
+                if ( !moveItemStackTo(stack, VANILLA_FIRST_SLOT_INDEX, PLAYER_INVENTORY_SLOT_COUNT, false) ) {
+                    return ItemStack.EMPTY;
+                }
+            }
+        }
+        else if ( index < CUSTOM_INVENTORY_FIRST_SLOT_INDEX + CUSTOM_INVENTORY_SLOT_COUNT ) {
+            if ( !moveItemStackTo(stack, VANILLA_FIRST_SLOT_INDEX, VANILLA_FIRST_SLOT_INDEX + VANILLA_SLOT_COUNT, false) ) {
+                return ItemStack.EMPTY;
+            }
+        }
+        else {
+            System.out.println("Invalid index: " + index);
+            return ItemStack.EMPTY;
+        }
+        if ( stack.getCount() == 0 ) slot.set(ItemStack.EMPTY);
+        else slot.setChanged();
+        slot.onTake(player, stack);
+        return copy;
+    }
+
+    protected boolean canDistill(ItemStack itemStack) {
+        List<RecipeHolder<DistillingRecipe>> list = this.level.getRecipeManager().getAllRecipesFor(ModRecipes.DISTILLING_TYPE);
+        for ( RecipeHolder<DistillingRecipe> recipe : list ) {
+            if ( recipe.value().getInput0().test(itemStack) || recipe.value().getInput1().test(itemStack) ) return true;
+        }
+        return false;
+    }
+
+    protected boolean isFuel(ItemStack itemStack) {
+        return itemStack.getBurnTime(this.recipeType) > 0;
+    }
+
+    @Override
+    public boolean stillValid(Player pPlayer) {
+        return stillValid(ContainerLevelAccess.create(this.level, this.blockEntity.getBlockPos()), pPlayer, ModBlocks.ALEMBIC.get());
+    }
+}

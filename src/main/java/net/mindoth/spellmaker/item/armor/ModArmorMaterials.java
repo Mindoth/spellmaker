@@ -22,6 +22,14 @@ public class ModArmorMaterials {
 
     public static final DeferredRegister<ArmorMaterial> ARMOR_MATERIALS = DeferredRegister.create(Registries.ARMOR_MATERIAL, SpellMaker.MOD_ID);
 
+    public static DeferredHolder<ArmorMaterial, ArmorMaterial> ARCANUM_MATERIAL = register("arcanum",
+            makeArmorMap(2, 6, 5, 2),
+            25,
+            SoundEvents.ARMOR_EQUIP_IRON,
+            () -> Ingredient.of(ModItems.ARCANE_INGOT.get()),
+            0,
+            0);
+
     public static DeferredHolder<ArmorMaterial, ArmorMaterial> WOOL_ROBE = register("wool_robe",
             makeArmorMap(0, 0, 0, 0),
             15,
@@ -32,9 +40,17 @@ public class ModArmorMaterials {
 
     public static DeferredHolder<ArmorMaterial, ArmorMaterial> ARCANE_ROBE = register("arcane_robe",
             makeArmorMap(0, 0, 0, 0),
-            20,
+            25,
             SoundEvents.ARMOR_EQUIP_LEATHER,
             () -> Ingredient.of(ModItems.ARCANE_CLOTH.get()),
+            0,
+            0);
+
+    public static DeferredHolder<ArmorMaterial, ArmorMaterial> FOREST_ROBE = register("forest_robe",
+            makeArmorMap(0, 0, 0, 0),
+            25,
+            SoundEvents.ARMOR_EQUIP_LEATHER,
+            () -> Ingredient.of(ModItems.FOREST_CLOTH.get()),
             0,
             0);
 

@@ -15,6 +15,7 @@ import java.util.List;
 import java.util.UUID;
 
 public class FishFormSigilItem extends PolymorphSigilItem {
+
     public FishFormSigilItem(Properties pProperties, SpellColor color, int cost, int minMagnitude, int maxMagnitude, int magnitudeMultiplier, int minDuration, int maxDuration, int durationMultiplier, ResourceLocation uuid, EntityType entityType) {
         super(pProperties, color, cost, minMagnitude, maxMagnitude, magnitudeMultiplier, minDuration, maxDuration, durationMultiplier, uuid, entityType);
     }
@@ -25,8 +26,13 @@ public class FishFormSigilItem extends PolymorphSigilItem {
     }
 
     @Override
+    protected AttributeModifier getHealthModifier(float currentMaxHealth) {
+        return new AttributeModifier(getUUID(), 3.0D - currentMaxHealth, AttributeModifier.Operation.ADD_VALUE);
+    }
+
+    @Override
     protected AttributeModifier getSwimSpeedModifier() {
-        return new AttributeModifier(getUUID(), 5.0D, AttributeModifier.Operation.ADD_VALUE);
+        return new AttributeModifier(getUUID(), 4.0D, AttributeModifier.Operation.ADD_VALUE);
     }
 
     @Override

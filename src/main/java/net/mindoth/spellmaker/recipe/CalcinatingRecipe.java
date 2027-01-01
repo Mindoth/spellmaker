@@ -3,17 +3,15 @@ package net.mindoth.spellmaker.recipe;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.mindoth.spellmaker.SpellMaker;
 import net.mindoth.spellmaker.registries.ModBlocks;
+import net.mindoth.spellmaker.registries.ModRecipes;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Blocks;
 
 public class CalcinatingRecipe extends AbstractCookingRecipe {
 
@@ -21,7 +19,7 @@ public class CalcinatingRecipe extends AbstractCookingRecipe {
     private final ItemStack output;
 
     public CalcinatingRecipe(String group, CookingBookCategory category, Ingredient ingredient, ItemStack result, float experience, int cookingTime) {
-        super(Type.CALCINATING, group, category, ingredient, result, experience, cookingTime);
+        super(ModRecipes.CALCINATING_TYPE, group, category, ingredient, result, experience, cookingTime);
         this.input = ingredient;
         this.output = result;
     }
@@ -66,30 +64,23 @@ public class CalcinatingRecipe extends AbstractCookingRecipe {
 
     @Override
     public RecipeType<?> getType() {
-        return Type.CALCINATING;
-    }
-
-    public static class Type implements RecipeType<CalcinatingRecipe> {
-        public static final Type CALCINATING = new Type();
-        public static final String ID = "calcinating";
+        return ModRecipes.CALCINATING_TYPE;
     }
 
     public static class Serializer implements RecipeSerializer<CalcinatingRecipe> {
-        public static final Serializer INSTANCE = new Serializer();
-        public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(SpellMaker.MOD_ID, "calcinating");
-
-        private static final MapCodec<CalcinatingRecipe> codec = RecordCodecBuilder.mapCodec(instance -> instance.group(
-                Codec.STRING.optionalFieldOf("group", "").forGetter(group -> group.group),
-                CookingBookCategory.CODEC.fieldOf("category").orElse(CookingBookCategory.MISC).forGetter(category -> category.category),
-                Ingredient.CODEC_NONEMPTY.fieldOf("ingredient").forGetter(ingredient -> ingredient.ingredient),
-                ItemStack.STRICT_SINGLE_ITEM_CODEC.fieldOf("result").forGetter(result -> result.result),
-                Codec.FLOAT.fieldOf("experience").orElse(0.0F).forGetter(experience -> experience.experience),
-                Codec.INT.fieldOf("cookingtime").orElse(200).forGetter(cookingTime -> cookingTime.cookingTime)
-                )
-                .apply(instance, CalcinatingRecipe::new)
+        //Recipe Codec
+        private static final MapCodec<CalcinatingRecipe> CODEC = RecordCodecBuilder.mapCodec(
+                builder -> builder.group(
+                    Codec.STRING.optionalFieldOf("group", "").forGetter(group -> group.group),
+                    CookingBookCategory.CODEC.fieldOf("category").orElse(CookingBookCategory.MISC).forGetter(category -> category.category),
+                    Ingredient.CODEC_NONEMPTY.fieldOf("ingredient").forGetter(ingredient -> ingredient.ingredient),
+                    ItemStack.STRICT_SINGLE_ITEM_CODEC.fieldOf("result").forGetter(result -> result.result),
+                    Codec.FLOAT.fieldOf("experience").orElse(0.0F).forGetter(experience -> experience.experience),
+                    Codec.INT.fieldOf("cookingtime").orElse(200).forGetter(cookingTime -> cookingTime.cookingTime)
+                ).apply(builder, CalcinatingRecipe::new)
         );
 
-        public static final StreamCodec<RegistryFriendlyByteBuf, CalcinatingRecipe> streamCodec = StreamCodec.of(
+        public static final StreamCodec<RegistryFriendlyByteBuf, CalcinatingRecipe> STREAM_CODEC = StreamCodec.of(
                 Serializer::toNetwork, Serializer::fromNetwork
         );
 
@@ -112,14 +103,16 @@ public class CalcinatingRecipe extends AbstractCookingRecipe {
             buf.writeVarInt(recipe.cookingTime);
         }
 
+        public static final Serializer INSTANCE = new Serializer();
+
         @Override
         public MapCodec<CalcinatingRecipe> codec() {
-            return this.codec;
+            return this.CODEC;
         }
 
         @Override
         public StreamCodec<RegistryFriendlyByteBuf, CalcinatingRecipe> streamCodec() {
-            return this.streamCodec;
+            return this.STREAM_CODEC;
         }
     }
 }

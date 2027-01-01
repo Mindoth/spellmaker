@@ -1,16 +1,16 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    "ASA",
+    "ESE",
     "SWS",
-    "ASA"
+    "ESE"
   ],
   "key": {
     "S": {
       "item": "minecraft:string"
     },
-    "A": {
-      "item": "spellmaker:arcane_dust"
+    "E": {
+      "item": "spellmaker:mana_essence"
     },
     "W": {
       "tag": "minecraft:wool"

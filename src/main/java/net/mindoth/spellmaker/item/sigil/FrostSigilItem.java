@@ -17,6 +17,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import java.util.List;
 
 public class FrostSigilItem extends AbstractSigilItem {
+
     public FrostSigilItem(Properties pProperties, SpellColor color, int cost, int minMagnitude, int maxMagnitude, int magnitudeMultiplier, int minDuration, int maxDuration, int durationMultiplier) {
         super(pProperties, color, cost, minMagnitude, maxMagnitude, magnitudeMultiplier, minDuration, maxDuration, durationMultiplier);
     }
@@ -41,6 +42,7 @@ public class FrostSigilItem extends AbstractSigilItem {
 
     @Override
     public void effectOnAllBlocksInList(Entity source, Entity directSource, BlockPos target, List<Integer> stats, DimVec3 location, Direction direction, boolean isInside) {
+        if ( stats.get(0) <= 0 && stats.get(1) <= 0 ) return;
         int duration = stats.get(1);
         int freezeTicks = duration;
         Level level = location.getLevel();

@@ -9,14 +9,16 @@ import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.animal.Chicken;
 import net.minecraft.world.entity.player.Player;
 
 import java.util.List;
 
 public class ChickenFormSigilItem extends PolymorphSigilItem {
-    public ChickenFormSigilItem(Properties pProperties, SpellColor color, int cost, int minMagnitude, int maxMagnitude, int magnitudeMultiplier, int minDuration, int maxDuration, int durationMultiplier, ResourceLocation uuid, EntityType entityType) {
-        super(pProperties, color, cost, minMagnitude, maxMagnitude, magnitudeMultiplier, minDuration, maxDuration, durationMultiplier, uuid, entityType);
+
+    public ChickenFormSigilItem(Properties pProperties, SpellColor color, int cost, int minMagnitude, int maxMagnitude, int magnitudeMultiplier, int minDuration, int maxDuration, int durationMultiplier, ResourceLocation id, EntityType entityType) {
+        super(pProperties, color, cost, minMagnitude, maxMagnitude, magnitudeMultiplier, minDuration, maxDuration, durationMultiplier, id, entityType);
     }
 
     @Override
@@ -26,6 +28,12 @@ public class ChickenFormSigilItem extends PolymorphSigilItem {
         return list;
     }
 
+    @Override
+    protected AttributeModifier getHealthModifier(float currentMaxHealth) {
+        return new AttributeModifier(getUUID(), 4.0D - currentMaxHealth, AttributeModifier.Operation.ADD_VALUE);
+    }
+
+    //I want to do this better but damn is it dumb.
     @Override
     public void extraSync(LivingEntity living, Player player, float partialTick) {
         if ( living instanceof Chicken chicken ) {

@@ -32,7 +32,7 @@ public class LivingEntityMixin {
         LivingEntity living = (LivingEntity)(Object)this;
         if ( !living.level().isClientSide ) {
             if ( instance.getEffect().value() instanceof SyncedMobEffect mobEffect ) {
-                mobEffect.onEffectRemoved(living, instance.getAmplifier());
+                mobEffect.onEffectRemoved(living, instance.getAmplifier(), false);
                 if ( living.level().getChunkSource() instanceof ServerChunkCache serverChunk ) {
                     serverChunk.broadcast(living, new ClientboundRemoveMobEffectPacket(living.getId(), instance.getEffect()));
                 }
@@ -77,7 +77,7 @@ public class LivingEntityMixin {
         return list;
     }
 
-    @Inject(method = "hasEffect", at=@At("HEAD"), cancellable = true)
+    @Inject(method = "hasEffect", at = @At("HEAD"), cancellable = true)
     private void fishHasEffect(Holder<MobEffect> mobEffect, CallbackInfoReturnable<Boolean> callback) {
         LivingEntity living = (LivingEntity)(Object)this;
         if ( getEffects(living).contains(mobEffect) ) callback.setReturnValue(true);
@@ -88,7 +88,7 @@ public class LivingEntityMixin {
         return new MobEffectInstance(effect, -1, 0);
     }
 
-    @Inject(method = "getEffect", at=@At("HEAD"), cancellable = true)
+    @Inject(method = "getEffect", at = @At("HEAD"), cancellable = true)
     private void fishGetEffect(Holder<MobEffect> mobEffect, CallbackInfoReturnable<MobEffectInstance> callback) {
         LivingEntity living = (LivingEntity)(Object)this;
         if ( getEffects(living).contains(mobEffect) ) callback.setReturnValue(createEffectInstance(mobEffect));

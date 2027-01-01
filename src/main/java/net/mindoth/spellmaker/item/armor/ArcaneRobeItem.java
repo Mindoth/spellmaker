@@ -11,6 +11,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
 public class ArcaneRobeItem extends ColorableArmorItem {
+
     public ArcaneRobeItem(Holder<ArmorMaterial> pMaterial, Type pType, Properties pProperties, int defaultColor, AttributeContainer... attributes) {
         super(pMaterial, pType, pProperties, defaultColor, attributes);
     }

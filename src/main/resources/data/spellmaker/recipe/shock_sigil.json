@@ -3,7 +3,7 @@
   "category": "misc",
   "ingredients": [
     {
-      "item": "spellmaker:sigil_essence"
+      "item": "spellmaker:basic_sigil_essence"
     },
     {
       "item": "spellmaker:destruction_dust"
@@ -13,7 +13,6 @@
     }
   ],
   "result": {
-    "id": "spellmaker:shock_sigil",
-    "count": 1
+    "id": "spellmaker:shock_sigil"
   }
 }
